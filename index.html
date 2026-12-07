@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -2792,6 +2792,16 @@
     init();
   }
 })();
+</script>
+  <script src="vocab_extra.js"></script>
+<script>
+  // ดึงคำศัพท์เสริมจาก vocab_extra.js เข้าคลังอัตโนมัติ
+  if (window.EXTRA_VOCAB_DATA && typeof getAllWords === 'function') {
+    const _origGetAllWords = getAllWords;
+    getAllWords = function() {
+      return [..._origGetAllWords(), ...window.EXTRA_VOCAB_DATA];
+    };
+  }
 </script>
 </body>
 </html>
