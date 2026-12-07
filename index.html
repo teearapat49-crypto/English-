@@ -846,10 +846,8 @@
 
   <div class="toast" id="toastBox"></div>
 
-  <!-- Load External Vocabulary Databases on GitHub -->
-  <script src="gemini-code-1796663967158.js"></script>
+  <!-- Load External Vocabulary Database (540+ extra words) if present on GitHub -->
   <script src="vocab_extra.js"></script>
-  <script src="vocab_extra2.js"></script>
 
   <script>
     (function() {
@@ -905,7 +903,7 @@
       let currentDictObj = DICTATION_DB[0];
       let currentGramIdx = 0;
 
-      // Merge Built-in + External Databases + Custom Words
+      // Merge Built-in + External vocab_extra.js + Custom Words
       function getMasterVocabulary() {
         const map = new Map();
         const addItem = (item, isCustom = false) => {
@@ -928,10 +926,6 @@
 
         if (Array.isArray(window.EXTRA_VOCAB_DATA)) {
           window.EXTRA_VOCAB_DATA.forEach(w => addItem(w, false));
-        }
-
-        if (Array.isArray(window.EXTRA_VOCAB_DATA_2)) {
-          window.EXTRA_VOCAB_DATA_2.forEach(w => addItem(w, false));
         }
 
         customWords.forEach(w => addItem(w, true));
@@ -996,9 +990,7 @@
       // Render Setup Screen (Classic 3-Step Cards)
       function renderSetupUI() {
         const all = getMasterVocabulary();
-        const extra1 = Array.isArray(window.EXTRA_VOCAB_DATA) ? window.EXTRA_VOCAB_DATA.length : 0;
-        const extra2 = Array.isArray(window.EXTRA_VOCAB_DATA_2) ? window.EXTRA_VOCAB_DATA_2.length : 0;
-        const extraLoaded = extra1 + extra2;
+        const extraLoaded = Array.isArray(window.EXTRA_VOCAB_DATA) ? window.EXTRA_VOCAB_DATA.length : 0;
 
         document.getElementById("totalVocabPill").textContent = `คลังศัพท์ ${all.length} คำ`;
         document.getElementById("dbStatusBadge").textContent = extraLoaded > 0
