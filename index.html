@@ -166,33 +166,6 @@
       color: #fff;
     }
 
-    /* Sub-tabs inside Grammar & Tenses */
-    .sub-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sub-tab {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      color: var(--text-main);
-      border-radius: var(--radius-md);
-      padding: 8px 15px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-
-    .sub-tab.active {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
     /* Main Panel Card */
     .panel {
       background: var(--surface);
@@ -220,7 +193,7 @@
       gap: 8px;
     }
 
-    /* Setup 3-Step Layout */
+    /* Setup 3-Step Layout (Classic UI) */
     .step-block {
       margin-bottom: 20px;
     }
@@ -392,8 +365,8 @@
       color: #fff;
       border: none;
       border-radius: var(--radius-md);
-      padding: 12px 22px;
-      font-size: 0.96rem;
+      padding: 12px 24px;
+      font-size: 0.98rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -411,19 +384,15 @@
       color: var(--text-main);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px 16px;
-      font-size: 0.9rem;
+      padding: 11px 18px;
+      font-size: 0.92rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .btn-secondary:active {
-      transform: scale(0.98);
-    }
-
-    /* Gameplay Screen */
+    /* Gameplay Screen (Classic Card) */
     .game-topbar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -574,7 +543,6 @@
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       font-size: 0.88rem;
-      background: #fff;
     }
 
     .ai-result-card {
@@ -590,7 +558,7 @@
       display: block;
     }
 
-    /* Tenses Grid & Quiz */
+    /* Tenses Grid */
     .tense-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -608,39 +576,7 @@
       padding: 14px;
     }
 
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .quiz-opt-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-main);
-      transition: all 0.15s ease;
-    }
-
-    .quiz-opt-btn.opt-correct {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .quiz-opt-btn.opt-wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    /* Toast Notification */
+    /* Toast Notification (NEVER blocks touches) */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -695,7 +631,7 @@
         <button type="button" class="mode-tab active" data-tab="typing">⌨️ พิมพ์คำศัพท์</button>
         <button type="button" class="mode-tab" data-tab="dictation">🎧 ฟังตามคำบอก</button>
         <button type="button" class="mode-tab" data-tab="grammar">✍️ แต่งประโยค &amp; ตรวจแกรมมาร์</button>
-        <button type="button" class="mode-tab" data-tab="tenses">⏳ เรียน 12 Tenses &amp; แบบทดสอบ</button>
+        <button type="button" class="mode-tab" data-tab="tenses">⏳ เรียน 12 Tenses</button>
         <button type="button" class="mode-tab" data-tab="custom">+ เพิ่มคำศัพท์ของฉัน</button>
       </div>
     </div>
@@ -805,7 +741,7 @@
       <div class="panel-header">
         <h2 class="panel-title">🎧 ฝึกฟังตามคำบอก (Dictation Studio)</h2>
         <div class="game-topbar-group">
-          <select id="dictLevelFilter" class="pill" style="font-weight:700;">
+          <select id="dictLevelFilter" class="pill" style="font-weight:700;" onchange="pickDictationSentence()">
             <option value="all">ทุกระดับความยาก (80 ข้อ)</option>
             <option value="easy">🌱 ง่าย (A1-A2 • 25 ข้อ)</option>
             <option value="medium">🌿 กลาง (B1-B2 • 25 ข้อ)</option>
@@ -839,7 +775,7 @@
     <div id="tab-grammar" class="panel hidden">
       <div class="panel-header">
         <h2 class="panel-title">✍️ แต่งประโยคภาษาอังกฤษ &amp; ครู AI ตรวจแกรมมาร์</h2>
-        <span class="pill pill-green" id="gramDbCountPill">คลังโจทย์ 45 ข้อ + แต่งอิสระ</span>
+        <span class="pill pill-green" id="gramFocusPill">โฟกัส: Present Perfect</span>
       </div>
 
       <div class="api-bar">
@@ -848,49 +784,14 @@
         <button type="button" class="btn-secondary" id="btnSaveApiKey">บันทึก Key</button>
       </div>
 
-      <!-- Sub-tabs: Prompt Mode vs Free Writing Mode -->
-      <div class="sub-tabs">
-        <button type="button" class="sub-tab active" data-gram-mode="prompt">🎯 โหมดแปลจากโจทย์ (45 ข้อ)</button>
-        <button type="button" class="sub-tab" data-gram-mode="free">✨ โหมดแต่งประโยคเองอิสระ (ให้ AI ตรวจ)</button>
-      </div>
-
-      <!-- Mode A: Prompt Translation -->
-      <div id="gramPromptModeBox">
-        <div class="prompt-box">
-          <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
-            <span class="pill pill-green" id="gramLevelPill">🌱 ง่าย</span>
-            <span class="pill" id="gramFocusPill">โฟกัส: Present Simple</span>
-            <span class="pill" id="gramIndexPill">โจทย์ข้อ 1 / 45</span>
-            <select id="gramLevelSelect" class="pill" style="font-weight:700;">
-              <option value="all">ทุกระดับ (45 ข้อ)</option>
-              <option value="easy">🌱 ง่าย (15 ข้อ)</option>
-              <option value="medium">🌿 กลาง (15 ข้อ)</option>
-              <option value="hard">🔥 ยาก (10 ข้อ)</option>
-              <option value="native">👑 เจ้าของภาษา (5 ข้อ)</option>
-            </select>
-          </div>
-          <h3 style="margin:6px 0; font-size:1.35rem;" id="gramThaiPrompt">"ฉันดื่มน้ำสองลิตรทุกวัน"</h3>
-          <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;" id="gramHintText">คำแนะนำ / คำศัพท์เป้าหมาย: I drink, two liters, every day</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" id="btnGramNext">🔄 สุ่มโจทย์ใหม่</button>
-            <button type="button" class="btn-secondary" id="btnGramSampleSpeak">🔊 ฟังเสียงประโยคตัวอย่าง</button>
-          </div>
+      <div class="prompt-box">
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+          <span class="pill pill-green">🌿 แปลเป็นอังกฤษ</span>
+          <span class="pill" id="gramIndexPill">โจทย์ข้อ 1</span>
         </div>
-      </div>
-
-      <!-- Mode B: Free Writing -->
-      <div id="gramFreeModeBox" class="hidden">
-        <div class="prompt-box">
-          <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
-            <span class="pill pill-green">✨ แต่งประโยคเองตามใจชอบ</span>
-            <span class="pill">ตรวจไวยากรณ์ • การเลือกใช้คำ • ความเป็นธรรมชาติ</span>
-          </div>
-          <p style="margin:4px 0 8px; font-size:0.95rem; font-weight:700;">พิมพ์ประโยคภาษาอังกฤษอะไรก็ได้ที่คุณอยากฝึกแต่ง (เช่น ประโยคใช้ในชีวิตประจำวัน อีเมล หรือเล่าเรื่อง)</p>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <span style="font-size:0.85rem; color:var(--text-muted);">ความหมายภาษาไทยที่ตั้งใจสื่อ (ไม่บังคับ):</span>
-            <input type="text" class="api-input" id="gramFreeThaiIntent" placeholder="เช่น ฉันอยากบอกว่าพรุ่งนี้ฉันมีสอบตอนเช้า..." />
-          </div>
-        </div>
+        <h3 style="margin:6px 0; font-size:1.35rem;" id="gramThaiPrompt">"พวกเราอาศัยอยู่ในประเทศไทยมาเป็นเวลา 5 ปีแล้ว"</h3>
+        <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;" id="gramHintText">คำแนะนำ / คำศัพท์เป้าหมาย: have lived, Thailand, for five years</div>
+        <button type="button" class="btn-secondary" id="btnGramNext">🔄 สุ่มโจทย์ใหม่</button>
       </div>
 
       <label style="display:block; font-weight:700; margin-bottom:6px;">เขียนประโยคภาษาอังกฤษของคุณ:</label>
@@ -898,59 +799,19 @@
 
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" class="btn-primary" id="btnGramCheck">🟢 ตรวจความถูกต้อง &amp; ให้ครูสอน</button>
-        <button type="button" class="btn-secondary" id="btnGramSpeakUser">🔊 ฟังเสียงประโยคที่ฉันเขียน</button>
         <button type="button" class="btn-secondary" id="btnGramClear">ล้างข้อความ</button>
       </div>
 
       <div class="ai-result-card" id="gramResultBox"></div>
     </div>
 
-    <!-- TAB 4: 12 TENSES & QUIZ -->
+    <!-- TAB 4: 12 TENSES -->
     <div id="tab-tenses" class="panel hidden">
       <div class="panel-header">
-        <h2 class="panel-title">⏳ เรียน 12 Tenses &amp; แบบทดสอบวัดความเข้าใจ</h2>
+        <h2 class="panel-title">⏳ สรุปโครงสร้าง 12 Tenses ฉบับเข้าใจง่าย</h2>
         <span class="pill pill-green">ครบทั้ง 3 กาล (Present • Past • Future)</span>
       </div>
-
-      <!-- Sub-tabs: Study Summary vs Tense Quiz -->
-      <div class="sub-tabs">
-        <button type="button" class="sub-tab active" data-tense-mode="study">📖 สรุปโครงสร้าง 12 Tenses</button>
-        <button type="button" class="sub-tab" data-tense-mode="quiz">📝 แบบทดสอบ 12 Tenses (24 ข้อ)</button>
-      </div>
-
-      <!-- Sub-view 1: Study Grid -->
-      <div id="tenseStudyBox">
-        <div class="tense-grid" id="tensesGrid"></div>
-      </div>
-
-      <!-- Sub-view 2: Interactive Tense Quiz -->
-      <div id="tenseQuizBox" class="hidden">
-        <div class="prompt-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <span class="pill pill-green" id="tqProgressPill">ข้อที่ 1 / 24</span>
-              <span class="pill" id="tqCategoryPill">หมวด: Present Tenses</span>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <span class="pill">✅ ถูก: <span id="tqCorrectCount">0</span></span>
-              <span class="pill">❌ ผิด: <span id="tqWrongCount">0</span></span>
-              <button type="button" class="pill pill-btn" id="btnTqReset">🔄 เริ่มทำใหม่</button>
-            </div>
-          </div>
-
-          <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:6px;">เลือกคำกริยาให้ถูกต้องตามโครงสร้าง Tense และคำบอกเวลาในประโยค:</div>
-          <h3 style="margin:6px 0 10px; font-size:1.3rem;" id="tqQuestionText">She ______ mechanical engineering at SUT every weekday.</h3>
-          <div style="font-size:0.88rem; color:var(--text-muted);" id="tqThaiMeaning">คำแปล: เธอเรียนวิศวกรรมเครื่องกลที่ มทส. ทุกวันธรรมดา</div>
-
-          <div class="quiz-options" id="tqOptionsBox"></div>
-        </div>
-
-        <div class="ai-result-card" id="tqFeedbackBox"></div>
-
-        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
-          <button type="button" class="btn-primary hidden" id="btnTqNext">ข้อถัดไป ➡</button>
-        </div>
-      </div>
+      <div class="tense-grid" id="tensesGrid"></div>
     </div>
 
     <!-- TAB 5: CUSTOM VOCAB -->
@@ -985,6 +846,8 @@
 
   <div class="toast" id="toastBox"></div>
 
+  <!-- Standalone 1,000-Word Vocabulary + 80-Sentence Dictation Database Built-In -->
+
   <script>
     (function() {
       // 1. Built-in Vocabulary Data
@@ -992,971 +855,740 @@
 
       const DICTATION_DB = [{"level": "easy", "en": "Good morning, how are you today?", "th": "สวัสดีตอนเช้า วันนี้คุณเป็นอย่างไรบ้าง?"}, {"level": "easy", "en": "Please open your book to page ten.", "th": "กรุณาเปิดหนังสือของคุณไปที่หน้าสิบ"}, {"level": "easy", "en": "I drink a cup of coffee every morning.", "th": "ฉันดื่มกาแฟหนึ่งถ้วยทุกเช้า"}, {"level": "easy", "en": "She goes to the university by bus.", "th": "เธอไปมหาวิทยาลัยโดยรถประจำทาง"}, {"level": "easy", "en": "We are studying English together.", "th": "พวกเรากำลังเรียนภาษาอังกฤษด้วยกัน"}, {"level": "easy", "en": "Can you help me carry this heavy box?", "th": "คุณช่วยฉันยกกล่องหนักใบนี้ได้ไหม?"}, {"level": "easy", "en": "The weather is sunny and warm today.", "th": "วันนี้อากาศแจ่มใสและอบอุ่น"}, {"level": "easy", "en": "Don't forget to bring your umbrella.", "th": "อย่าลืมนำร่มของคุณมาด้วยนะ"}, {"level": "easy", "en": "What time does the library close tonight?", "th": "คืนนี้ห้องสมุดปิดกี่โมง?"}, {"level": "easy", "en": "My brother plays the guitar every evening.", "th": "น้องชายของฉันเล่นกีตาร์ทุกเย็น"}, {"level": "easy", "en": "Please wash your hands before eating dinner.", "th": "กรุณาล้างมือของคุณก่อนรับประทานอาหารเย็น"}, {"level": "easy", "en": "I need to buy some fresh fruit at the market.", "th": "ฉันต้องซื้อผลไม้สดที่ตลาด"}, {"level": "easy", "en": "Turn off the lights when you leave the room.", "th": "ปิดไฟเมื่อคุณออกจากห้อง"}, {"level": "easy", "en": "Where did you put my phone charger?", "th": "คุณวางสายชาร์จโทรศัพท์ของฉันไว้ที่ไหน?"}, {"level": "easy", "en": "We usually have lunch at twelve o'clock.", "th": "พวกเรามักจะทานอาหารกลางวันตอนเที่ยงตรง"}, {"level": "easy", "en": "The train arrives at the station at nine.", "th": "รถไฟมาถึงสถานีตอนเก้าโมง"}, {"level": "easy", "en": "She likes listening to music while studying.", "th": "เธอชอบฟังเพลงขณะอ่านหนังสือ"}, {"level": "easy", "en": "Could you repeat that sentence one more time?", "th": "คุณช่วยพูดประโยคนั้นซ้ำอีกครั้งได้ไหม?"}, {"level": "easy", "en": "Always wear a helmet when riding a motorcycle.", "th": "สวมหมวกกันน็อกเสมอเมื่อขี่รถจักรยานยนต์"}, {"level": "easy", "en": "This homemade green curry tastes delicious.", "th": "แกงเขียวหวานทำเองจานนี้อร่อยมาก"}, {"level": "easy", "en": "Let's meet in front of the main building.", "th": "เจอกันที่หน้าอาคารหลักนะ"}, {"level": "easy", "en": "He wakes up at six every weekday.", "th": "เขาตื่นนอนตอนหกโมงเช้าทุกวันธรรมดา"}, {"level": "easy", "en": "Remember to drink plenty of water every day.", "th": "อย่าลืมดื่มน้ำให้เพียงพอทุกวัน"}, {"level": "easy", "en": "My favorite sport is paddling on the lake.", "th": "กีฬาโปรดของฉันคือการพายเรือในทะเลสาบ"}, {"level": "easy", "en": "Thank you very much for your kind help.", "th": "ขอบคุณมากสำหรับความช่วยเหลืออันดีของคุณ"}, {"level": "medium", "en": "We have lived in Thailand for five years.", "th": "พวกเราอาศัยอยู่ในประเทศไทยมาเป็นเวลา 5 ปีแล้ว"}, {"level": "medium", "en": "If it rains tomorrow, we will stay at home.", "th": "ถ้าพรุ่งนี้ฝนตก พวกเราจะอยู่บ้าน"}, {"level": "medium", "en": "She has already finished her engineering project.", "th": "เธอทำโปรเจกต์วิศวกรรมของเธอเสร็จเรียบร้อยแล้ว"}, {"level": "medium", "en": "Consistent daily practice is the secret to fluency.", "th": "การฝึกฝนทุกวันอย่างสม่ำเสมอคือเคล็ดลับสู่ความคล่องแคล่ว"}, {"level": "medium", "en": "Could you please speak a little more slowly?", "th": "คุณช่วยพูดช้าลงอีกนิดได้ไหมครับ?"}, {"level": "medium", "en": "The train to Bangkok departs from platform two.", "th": "รถไฟไปกรุงเทพฯ ออกจากชานชาลาหมายเลขสอง"}, {"level": "medium", "en": "I have been learning English for six months.", "th": "ฉันเรียนภาษาอังกฤษมาเป็นเวลาหกเดือนแล้ว"}, {"level": "medium", "en": "Make sure you save a backup copy of your files.", "th": "ตรวจสอบให้แน่ใจว่าคุณได้บันทึกไฟล์สำรองไว้แล้ว"}, {"level": "medium", "en": "While I was walking home, it started raining heavily.", "th": "ขณะที่ฉันกำลังเดินกลับบ้าน ฝนก็ตกลงมาอย่างหนัก"}, {"level": "medium", "en": "He decided to apply for an international scholarship.", "th": "เขาตัดสินใจสมัครขอรับทุนการศึกษานานาชาติ"}, {"level": "medium", "en": "Taking short breaks improves focus during long study sessions.", "th": "การพักสั้นๆ ช่วยเพิ่มสมาธิระหว่างการอ่านหนังสือยาวๆ"}, {"level": "medium", "en": "Please double-check your measurements before cutting the metal.", "th": "กรุณาตรวจสอบค่าที่วัดอีกครั้งก่อนตัดโลหะ"}, {"level": "medium", "en": "We are planning a weekend trip to Khao Yai National Park.", "th": "พวกเรากำลังวางแผนไปเที่ยวอุทยานแห่งชาติเขาใหญ่สุดสัปดาห์นี้"}, {"level": "medium", "en": "She speaks both Thai and English with great confidence.", "th": "เธอพูดได้ทั้งภาษาไทยและภาษาอังกฤษด้วยความมั่นใจมาก"}, {"level": "medium", "en": "Don't hesitate to ask questions whenever something is unclear.", "th": "อย่าลังเลที่จะถามคำถามเมื่อมีสิ่งใดไม่ชัดเจน"}, {"level": "medium", "en": "Electric vehicles help reduce air pollution in big cities.", "th": "รถยนต์ไฟฟ้าช่วยลดมลพิษทางอากาศในเมืองใหญ่"}, {"level": "medium", "en": "I usually prepare summary sheets before midterm exams.", "th": "ฉันมักจะทำชีทสรุปก่อนสอบกลางภาค"}, {"level": "medium", "en": "The professor explained how the heat engine operates.", "th": "อาจารย์อธิบายว่าเครื่องยนต์ความร้อนทำงานอย่างไร"}, {"level": "medium", "en": "Getting enough sleep is essential for memory and focus.", "th": "การนอนหลับให้เพียงพอเป็นสิ่งจำเป็นสำหรับความจำและสมาธิ"}, {"level": "medium", "en": "They collaborated smoothly to finish the assignment ahead of schedule.", "th": "พวกเขาร่วมมือกันอย่างราบรื่นเพื่อทำงานให้เสร็จก่อนกำหนด"}, {"level": "medium", "en": "You should warm up your muscles before exercising.", "th": "คุณควรอบอุ่นกล้ามเนื้อก่อนออกกำลังกาย"}, {"level": "medium", "en": "A balanced diet gives you steady energy throughout the day.", "th": "อาหารที่สมดุลช่วยให้คุณมีพลังงานสม่ำเสมอตลอดทั้งวัน"}, {"level": "medium", "en": "The flight was delayed by an hour due to heavy fog.", "th": "เที่ยวบินล่าช้าไปหนึ่งชั่วโมงเนื่องจากหมอกหนา"}, {"level": "medium", "en": "Reading aloud helps improve both pronunciation and rhythm.", "th": "การอ่านออกเสียงช่วยพัฒนาทั้งการออกเสียงและจังหวะการพูด"}, {"level": "medium", "en": "Have you ever visited the southern islands of Thailand?", "th": "คุณเคยไปเที่ยวหมู่เกาะทางภาคใต้ของประเทศไทยไหม?"}, {"level": "hard", "en": "Although the exam was challenging, everyone passed.", "th": "แม้ว่าข้อสอบจะท้าทาย แต่ทุกคนก็สอบผ่าน"}, {"level": "hard", "en": "Engineers must analyze data carefully before making decisions.", "th": "วิศวกรต้องวิเคราะห์ข้อมูลอย่างรอบคอบก่อนตัดสินใจ"}, {"level": "hard", "en": "Had I known about the traffic, I would have left earlier.", "th": "หากฉันรู้เรื่องรถติด ฉันคงออกจากบ้านเร็วกว่านี้"}, {"level": "hard", "en": "Renewable energy sources are crucial for long-term sustainability.", "th": "แหล่งพลังงานหมุนเวียนมีความสำคัญยิ่งต่อความยั่งยืนในระยะยาว"}, {"level": "hard", "en": "She defended her research methodology with compelling statistical evidence.", "th": "เธออธิบายระเบียบวิธีวิจัยของเธอด้วยหลักฐานทางสถิติที่น่าเชื่อถือ"}, {"level": "hard", "en": "Spaced repetition significantly enhances long-term vocabulary retention.", "th": "การทบทวนแบบเว้นระยะช่วยเพิ่มการจดจำคำศัพท์ในระยะยาวได้อย่างมาก"}, {"level": "hard", "en": "Despite facing numerous obstacles, the team persevered until they succeeded.", "th": "แม้จะต้องเผชิญอุปสรรคมากมาย ทีมงานก็พากเพียรอดทนจนประสบความสำเร็จ"}, {"level": "hard", "en": "Calibration ensures that every sensor produces accurate measurements.", "th": "การสอบเทียบช่วยให้มั่นใจได้ว่าเซ็นเซอร์ทุกตัวให้ค่าการวัดที่แม่นยำ"}, {"level": "hard", "en": "Not only did he finish the project early, but he also optimized its performance.", "th": "ไม่เพียงแต่เขาจะทำโปรเจกต์เสร็จเร็วเท่านั้น แต่เขายังปรับปรุงประสิทธิภาพให้ดีที่สุดด้วย"}, {"level": "hard", "en": "Tropical rainforests support an extraordinary level of biodiversity.", "th": "ป่าฝนเขตร้อนหล่อเลี้ยงความหลากหลายทางชีวภาพในระดับที่น่าทึ่ง"}, {"level": "hard", "en": "Clear communication prevents misunderstandings in complex engineering projects.", "th": "การสื่อสารที่ชัดเจนช่วยป้องกันความเข้าใจผิดในโครงการวิศวกรรมที่ซับซ้อน"}, {"level": "hard", "en": "By the time the rescue team arrived, the storm had already subsided.", "th": "เมื่อทีมกู้ภัยมาถึง พายุก็ได้สงบลงเรียบร้อยแล้ว"}, {"level": "hard", "en": "Artificial intelligence is transforming how students practice foreign languages.", "th": "ปัญญาประดิษฐ์กำลังเปลี่ยนแปลงวิธีการฝึกภาษาต่างประเทศของนักเรียน"}, {"level": "hard", "en": "Meticulous attention to detail distinguishes great engineers from average ones.", "th": "ความใส่ใจในรายละเอียดอย่างพิถีพิถันทำให้วิศวกรที่ยอดเยี่ยมแตกต่างจากคนทั่วไป"}, {"level": "hard", "en": "If we had invested in solar panels earlier, our electricity bills would be much lower.", "th": "หากเราลงทุนติดตั้งแผงโซลาร์เซลล์เร็วกว่านี้ ค่าไฟฟ้าของเราคงต่ำกว่านี้มาก"}, {"level": "hard", "en": "Understanding fundamental thermodynamics is essential for designing efficient engines.", "th": "การเข้าใจหลักอุณหพลศาสตร์ขั้นพื้นฐานเป็นสิ่งจำเป็นสำหรับการออกแบบเครื่องยนต์ที่มีประสิทธิภาพ"}, {"level": "hard", "en": "Consistent self-discipline often achieves more than temporary bursts of motivation.", "th": "ความมีระเบียบวินัยในตนเองอย่างสม่ำเสมอมักสร้างความสำเร็จได้มากกว่าแรงจูงใจชั่วคราว"}, {"level": "hard", "en": "Researchers collected samples from multiple ecosystems to evaluate water quality.", "th": "นักวิจัยเก็บตัวอย่างจากระบบนิเวศหลายแห่งเพื่อประเมินคุณภาพน้ำ"}, {"level": "native", "en": "Practice makes progress, so never be afraid of making mistakes.", "th": "การฝึกฝนทำให้เกิดความก้าวหน้า ดังนั้นอย่ากลัวที่จะทำผิดพลาด"}, {"level": "native", "en": "Biting the bullet and starting early saved us from last-minute stress.", "th": "การกัดฟันสู้และเริ่มต้นแต่เนิ่นๆ ช่วยให้เราไม่ต้องเครียดในนาทีสุดท้าย"}, {"level": "native", "en": "Let's wrap up this session and call it a day while we're ahead.", "th": "เรามาสรุปจบเซสชันนี้แล้วพอแค่นี้สำหรับวันนี้ในขณะที่ทุกอย่างกำลังไปได้สวย"}, {"level": "native", "en": "Out of the blue, an old classmate reached out to catch up over coffee.", "th": "จู่ๆ เพื่อนร่วมชั้นเก่าก็ติดต่อมาเพื่อนัดดื่มกาแฟอัปเดตชีวิตกัน"}, {"level": "native", "en": "Once you get the hang of touch typing, your speed will skyrocket.", "th": "เมื่อคุณเริ่มจับจุดการพิมพ์สัมผัสได้แล้ว ความเร็วของคุณจะพุ่งทะยานเลยทีเดียว"}, {"level": "native", "en": "Don't spill the beans about the surprise party before Friday night.", "th": "อย่าหลุดปากบอกความลับเรื่องปาร์ตี้เซอร์ไพรส์ก่อนคืนวันศุกร์นะ"}, {"level": "native", "en": "Pulling an all-nighter before an exam usually does more harm than good.", "th": "การโต้รุ่งไม่นอนทั้งคืนก่อนสอบมักส่งผลเสียมากกว่าผลดี"}, {"level": "native", "en": "In a nutshell, consistency beats intensity when mastering any new skill.", "th": "สรุปสั้นๆ คือความสม่ำเสมอชนะความหักโหมในการฝึกฝนทักษะใหม่ๆ"}, {"level": "native", "en": "We need to make sure everyone is on the same page before launching.", "th": "เราต้องแน่ใจว่าทุกคนเข้าใจตรงกันก่อนที่จะเปิดตัวอย่างเป็นทางการ"}, {"level": "native", "en": "That thermodynamics quiz turned out to be a piece of cake after all that practice.", "th": "ควิซอุณหพลศาสตร์ครั้งนั้นกลายเป็นเรื่องหมูๆ ไปเลยหลังจากที่ฝึกฝนมาอย่างหนัก"}, {"level": "native", "en": "Even when you feel swamped with deadlines, breaking tasks down keeps you sane.", "th": "แม้ในยามที่คุณรู้สึกงานท่วมหัว การแบ่งงานออกเป็นส่วนย่อยๆ จะช่วยให้คุณรับมือไหว"}, {"level": "native", "en": "Kudos to everyone who stuck with the daily habit and hit the thousand-word milestone!", "th": "ขอปรบมือให้ทุกคนที่รักษาวินัยฝึกทุกวันจนพิชิตเป้าหมายครบหนึ่งพันคำได้สำเร็จ!"}];
 
-      // 2. Expanded 45 Sentence-Building Prompts (Easy, Medium, Hard, Native)
-      const GRAMMAR_DB = [
-        // EASY (15)
-        { level: "easy", tense: "Present Simple", th: "ฉันดื่มน้ำสองลิตรทุกวัน", hint: "I drink, two liters, every day", sample: "I drink two liters of water every day." },
-        { level: "easy", tense: "Present Simple", th: "เธอเรียนวิศวกรรมเครื่องกลที่มหาวิทยาลัย", hint: "She studies, mechanical engineering, university", sample: "She studies mechanical engineering at the university." },
-        { level: "easy", tense: "Present Simple", th: "ห้องสมุดเปิดเวลาแปดโมงเช้าทุกวันธรรมดา", hint: "The library opens, 8 AM, every weekday", sample: "The library opens at 8 AM every weekday." },
-        { level: "easy", tense: "Present Continuous", th: "พวกเขากำลังอ่านหนังสืออยู่ในห้องสมุด", hint: "They are reading, books, in the library", sample: "They are reading books in the library." },
-        { level: "easy", tense: "Present Continuous", th: "ตอนนี้ฉันกำลังฝึกพิมพ์คำศัพท์ภาษาอังกฤษ", hint: "I am practicing, typing, right now", sample: "I am practicing typing English vocabulary right now." },
-        { level: "easy", tense: "Past Simple", th: "เมื่อวานนี้ฉันไปตลาดกับเพื่อน", hint: "Yesterday, went to, market", sample: "Yesterday I went to the market with my friend." },
-        { level: "easy", tense: "Past Simple", th: "เมื่อคืนฉันเข้านอนตอนสี่ทุ่ม", hint: "Last night, went to bed, 10 PM", sample: "Last night I went to bed at 10 PM." },
-        { level: "easy", tense: "Past Simple", th: "พวกเราดูหนังเรื่องนี้เมื่อสุดสัปดาห์ที่แล้ว", hint: "We watched, this movie, last weekend", sample: "We watched this movie last weekend." },
-        { level: "easy", tense: "Future Simple", th: "พรุ่งนี้เราจะเริ่มอ่านหนังสือสอบ", hint: "Tomorrow, we will start, studying", sample: "Tomorrow we will start studying for the exam." },
-        { level: "easy", tense: "Future Simple", th: "ฉันจะโทรหาคุณหลังจากเลิกเรียน", hint: "I will call, after class", sample: "I will call you after class." },
-        { level: "easy", tense: "Modal (Can / Should)", th: "คุณช่วยพูดช้าลงอีกนิดได้ไหม", hint: "Could you, speak, more slowly", sample: "Could you speak a little more slowly?" },
-        { level: "easy", tense: "Modal (Should)", th: "คุณควรดื่มน้ำอุ่นเมื่อเจ็บคอ", hint: "You should drink, warm water, sore throat", sample: "You should drink warm water when you have a sore throat." },
-        { level: "easy", tense: "There is / There are", th: "มีร้านกาแฟเงียบๆ อยู่ใกล้หอพักของเรา", hint: "There is, quiet cafe, near our dormitory", sample: "There is a quiet cafe near our dormitory." },
-        { level: "easy", tense: "Comparative", th: "รถไฟเร็วกว่าการขับรถในชั่วโมงเร่งด่วน", hint: "The train is faster, driving, rush hour", sample: "The train is faster than driving during rush hour." },
-        { level: "easy", tense: "Like + V.ing", th: "ฉันชอบฟังเพลงขณะอ่านหนังสือ", hint: "I like listening, music, while studying", sample: "I like listening to music while studying." },
+      const GRAMMAR_DB = [{"level": "easy", "tense": "Present Simple", "th": "ฉันดื่มน้ำสองลิตรทุกวัน", "hint": "I drink, two liters, every day", "sample": "I drink two liters of water every day."}, {"level": "easy", "tense": "Present Continuous", "th": "พวกเขากำลังอ่านหนังสืออยู่ในห้องสมุด", "hint": "They are reading, in the library", "sample": "They are reading books in the library."}, {"level": "easy", "tense": "Past Simple", "th": "เมื่อวานนี้ฉันไปตลาดกับเพื่อน", "hint": "Yesterday, went to, market", "sample": "Yesterday I went to the market with my friend."}, {"level": "easy", "tense": "Future Simple", "th": "พรุ่งนี้เราจะเริ่มอ่านหนังสือสอบ", "hint": "Tomorrow, we will start, studying", "sample": "Tomorrow we will start studying for the exam."}, {"level": "medium", "tense": "Present Perfect", "th": "พวกเราอาศัยอยู่ในประเทศไทยมาเป็นเวลา 5 ปีแล้ว", "hint": "have lived, Thailand, for five years", "sample": "We have lived in Thailand for five years."}, {"level": "medium", "tense": "First Conditional", "th": "ถ้าคุณฝึกฝนทุกวัน คุณจะพูดภาษาอังกฤษได้เก่งขึ้น", "hint": "If you practice, you will speak", "sample": "If you practice every day, you will speak English better."}, {"level": "medium", "tense": "Past Continuous", "th": "ขณะที่ฉันกำลังเดินกลับบ้าน ฝนก็ตกลงมาอย่างหนัก", "hint": "While I was walking, started raining", "sample": "While I was walking home, it started raining heavily."}, {"level": "hard", "tense": "Second Conditional", "th": "ถ้าฉันมีเวลาว่างมากกว่านี้ ฉันจะเรียนรู้ภาษาที่สาม", "hint": "If I had, I would learn", "sample": "If I had more free time, I would learn a third language."}, {"level": "hard", "tense": "Passive Voice", "th": "สะพานแห่งนี้ถูกสร้างขึ้นเมื่อสิบปีที่แล้ว", "hint": "This bridge, was built, ten years ago", "sample": "This bridge was built ten years ago."}, {"level": "native", "tense": "Third Conditional", "th": "ถ้าฉันตื่นเช้ากว่านี้ ฉันคงไม่ตกรถไฟขบวนแรก", "hint": "If I had woken up, wouldn't have missed", "sample": "If I had woken up earlier, I wouldn't have missed the first train."}];
 
-        // MEDIUM (15)
-        { level: "medium", tense: "Present Perfect", th: "พวกเราอาศัยอยู่ในประเทศไทยมาเป็นเวลา 5 ปีแล้ว", hint: "have lived, Thailand, for five years", sample: "We have lived in Thailand for five years." },
-        { level: "medium", tense: "Present Perfect", th: "เธอทำโปรเจกต์วิศวกรรมของเธอเสร็จเรียบร้อยแล้ว", hint: "She has finished, engineering project, already", sample: "She has already finished her engineering project." },
-        { level: "medium", tense: "Present Perfect (Ever)", th: "คุณเคยไปเที่ยวภาคใต้ของประเทศไทยไหม", hint: "Have you ever, visited, southern Thailand", sample: "Have you ever visited southern Thailand?" },
-        { level: "medium", tense: "Present Perfect Continuous", th: "ฉันเรียนภาษาอังกฤษมาเป็นเวลาหกเดือนแล้ว", hint: "I have been learning, for six months", sample: "I have been learning English for six months." },
-        { level: "medium", tense: "Past Continuous", th: "ขณะที่ฉันกำลังเดินกลับบ้าน ฝนก็ตกลงมาอย่างหนัก", hint: "While I was walking, started raining", sample: "While I was walking home, it started raining heavily." },
-        { level: "medium", tense: "Past Continuous", th: "ตอนที่โทรศัพท์ดัง ฉันกำลังทำอาหารเย็นอยู่", hint: "When the phone rang, I was cooking", sample: "When the phone rang, I was cooking dinner." },
-        { level: "medium", tense: "First Conditional", th: "ถ้าคุณฝึกฝนทุกวัน คุณจะพูดภาษาอังกฤษได้เก่งขึ้น", hint: "If you practice, you will speak", sample: "If you practice every day, you will speak English better." },
-        { level: "medium", tense: "First Conditional", th: "ถ้าพรุ่งนี้ฝนตก พวกเราจะอ่านหนังสืออยู่ที่หอพัก", hint: "If it rains, we will study, dormitory", sample: "If it rains tomorrow, we will study in the dormitory." },
-        { level: "medium", tense: "Used to", th: "เมื่อก่อนฉันเคยตื่นสาย แต่ตอนนี้ฉันตื่นหกโมงเช้าทุกวัน", hint: "I used to wake up late, now I wake up", sample: "I used to wake up late, but now I wake up at 6 AM every day." },
-        { level: "medium", tense: "Relative Clause (Who/Which)", th: "ผู้ชายคนที่กำลังยืนอยู่หน้าห้องคืออาจารย์ที่ปรึกษาของฉัน", hint: "The man who is standing, advisor", sample: "The man who is standing in front of the room is my advisor." },
-        { level: "medium", tense: "Gerund as Subject", th: "การนอนหลับให้เพียงพอเป็นสิ่งสำคัญสำหรับความจำและสมาธิ", hint: "Getting enough sleep, essential, memory and focus", sample: "Getting enough sleep is essential for memory and focus." },
-        { level: "medium", tense: "Be going to (Plan)", th: "สุดสัปดาห์นี้พวกเราวางแผนจะไปพายเรือที่ทะเลสาบ", hint: "We are going to, go rowing, lake", sample: "We are going to go rowing on the lake this weekend." },
-        { level: "medium", tense: "Too / Enough", th: "กาแฟแก้วนี้ร้อนเกินไปที่จะดื่มตอนนี้", hint: "This cup of coffee, too hot, to drink", sample: "This cup of coffee is too hot to drink right now." },
-        { level: "medium", tense: "Present Simple Passive", th: "ภาษาอังกฤษถูกใช้เป็นภาษาสากลทั่วโลก", hint: "English is used, international language, around the world", sample: "English is used as an international language around the world." },
-        { level: "medium", tense: "Although / Even though", th: "แม้ว่าข้อสอบจะยาก แต่ทุกคนในกลุ่มก็สอบผ่าน", hint: "Although the exam, difficult, everyone passed", sample: "Although the exam was difficult, everyone in our group passed." },
+      const TENSES_DB = [{"title": "1. Present Simple", "formula": "S + V.1 (s/es)", "desc": "ใช้กับข้อเท็จจริงทั่วไป นิสัย หรือกิจวัตรประจำวัน", "example": "She studies mechanical engineering at SUT."}, {"title": "2. Present Continuous", "formula": "S + is/am/are + V.ing", "desc": "ใช้กับเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด", "example": "I am typing English vocabulary right now."}, {"title": "3. Present Perfect", "formula": "S + has/have + V.3", "desc": "ใช้กับเหตุการณ์ที่เกิดในอดีตและดำเนินต่อเนื่องมาถึงปัจจุบัน", "example": "We have lived in Thailand for five years."}, {"title": "4. Present Perfect Continuous", "formula": "S + has/have + been + V.ing", "desc": "เน้นความต่อเนื่องของเหตุการณ์จากอดีตจนถึงวินาทีนี้", "example": "He has been practicing guitar for two hours."}, {"title": "5. Past Simple", "formula": "S + V.2", "desc": "ใช้กับเหตุการณ์ที่เกิดขึ้นและจบลงไปแล้วในอดีต", "example": "I visited Bangkok last month."}, {"title": "6. Past Continuous", "formula": "S + was/were + V.ing", "desc": "กำลังทำบางอย่างอยู่ในอดีต (มักมีเหตุการณ์สั้นมาแทรก)", "example": "I was sleeping when the phone rang."}, {"title": "7. Past Perfect", "formula": "S + had + V.3", "desc": "เหตุการณ์ที่เกิดขึ้นและจบก่อนอีกเหตุการณ์หนึ่งในอดีต", "example": "The train had left before we arrived at the station."}, {"title": "8. Past Perfect Continuous", "formula": "S + had + been + V.ing", "desc": "ทำบางอย่างต่อเนื่องในอดีตจนกระทั่งอีกเหตุการณ์เกิดแทรก", "example": "She had been waiting for an hour before the bus came."}, {"title": "9. Future Simple", "formula": "S + will + V.inf", "desc": "ใช้กับการตัดสินใจทันที การคาดคะเน หรืออนาคตทั่วไป", "example": "I will upload the updated file to GitHub tonight."}, {"title": "10. Future Continuous", "formula": "S + will + be + V.ing", "desc": "กำลังทำบางอย่างอยู่ ณ เวลาหนึ่งในอนาคต", "example": "Tomorrow at 9 AM, I will be taking an exam."}, {"title": "11. Future Perfect", "formula": "S + will + have + V.3", "desc": "จะทำบางอย่างเสร็จสมบูรณ์ก่อนเวลาหนึ่งในอนาคต", "example": "By next year, I will have memorized 2,000 words."}, {"title": "12. Future Perfect Continuous", "formula": "S + will + have + been + V.ing", "desc": "จะทำบางอย่างต่อเนื่องครบระยะเวลาหนึ่งในอนาคต", "example": "Next month, we will have been studying together for a year."}];
 
-        // HARD (10)
-        { level: "hard", tense: "Second Conditional", th: "ถ้าฉันมีเวลาว่างมากกว่านี้ ฉันจะเรียนรู้ภาษาที่สาม", hint: "If I had, free time, I would learn", sample: "If I had more free time, I would learn a third language." },
-        { level: "hard", tense: "Past Simple Passive", th: "สะพานแห่งนี้ถูกสร้างขึ้นเมื่อสิบปีที่แล้ว", hint: "This bridge, was built, ten years ago", sample: "This bridge was built ten years ago." },
-        { level: "hard", tense: "Past Perfect", th: "เมื่อพวกเราไปถึงสถานี รถไฟก็ได้ออกไปแล้ว", hint: "By the time we arrived, train had already left", sample: "By the time we arrived at the station, the train had already left." },
-        { level: "hard", tense: "Future Perfect", th: "ภายในสิ้นปีนี้ ฉันจะท่องคำศัพท์ได้ครบสองพันคำ", hint: "By the end of this year, I will have memorized", sample: "By the end of this year, I will have memorized two thousand words." },
-        { level: "hard", tense: "Reported Speech", th: "อาจารย์บอกพวกเราว่าให้ส่งรายงานก่อนวันศุกร์", hint: "The professor told us, to submit, before Friday", sample: "The professor told us to submit the report before Friday." },
-        { level: "hard", tense: "Passive + Modal", th: "ข้อมูลทั้งหมดควรถูกสำรองไว้ก่อนอัปเดตระบบ", hint: "All data should be backed up, before updating", sample: "All data should be backed up before updating the system." },
-        { level: "hard", tense: "Not only ... but also", th: "เขาไม่เพียงแต่เขียนโค้ดเก่งเท่านั้น แต่ยังอธิบายเรื่องยากให้เข้าใจง่ายด้วย", hint: "Not only is he, good at coding, but he also explains", sample: "Not only is he good at coding, but he also explains complex topics clearly." },
-        { level: "hard", tense: "Despite / In spite of", th: "แม้จะมีฝนตกหนัก การแข่งขันก็ยังคงดำเนินต่อไป", hint: "Despite the heavy rain, the match continued", sample: "Despite the heavy rain, the match continued as scheduled." },
-        { level: "hard", tense: "Wish + Past Simple", th: "ฉันหวังว่าฉันจะพูดภาษาอังกฤษได้อย่างคล่องแคล่วเหมือนเจ้าของภาษา", hint: "I wish I could speak, fluently, native speaker", sample: "I wish I could speak English as fluently as a native speaker." },
-        { level: "hard", tense: "Relative Clause (Whose/Where)", th: "ห้องปฏิบัติการที่เราทำการทดลองเมื่อวานมีอุปกรณ์ที่ทันสมัยมาก", hint: "The laboratory where we conducted, modern equipment", sample: "The laboratory where we conducted the experiment yesterday has very modern equipment." },
+      // Safe localStorage helpers
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
 
-        // NATIVE (5)
-        { level: "native", tense: "Third Conditional", th: "ถ้าฉันตื่นเช้ากว่านี้ ฉันคงไม่ตกรถไฟขบวนแรก", hint: "If I had woken up, wouldn't have missed", sample: "If I had woken up earlier, I wouldn't have missed the first train." },
-        { level: "native", tense: "Inversion (Had I known)", th: "หากฉันรู้ล่วงหน้าว่ารถจะติดขนาดนี้ ฉันคงออกจากบ้านเร็วกว่านี้", hint: "Had I known, heavy traffic, I would have left", sample: "Had I known the traffic would be this heavy, I would have left earlier." },
-        { level: "native", tense: "Idiom + Gerund", th: "การกัดฟันสู้และเริ่มต้นอ่านหนังสือแต่เนิ่นๆ ช่วยให้เราไม่ต้องเครียดก่อนสอบ", hint: "Biting the bullet, starting early, saved us from stress", sample: "Biting the bullet and starting early saved us from last-minute exam stress." },
-        { level: "native", tense: "Participle Clause", th: "หลังจากตรวจสอบสมการทั้งหมดอย่างละเอียดแล้ว วิศวกรจึงเริ่มสร้างต้นแบบ", hint: "Having checked all equations meticulously, built the prototype", sample: "Having checked all the equations meticulously, the engineer started building the prototype." },
-        { level: "native", tense: "Mixed Conditional", th: "ถ้าเขาไม่ลืมตั้งนาฬิกาปลุกเมื่อคืน ตอนนี้เขาก็คงกำลังนั่งเรียนอยู่ในห้องแล้ว", hint: "If he hadn't forgotten, he would be sitting in class now", sample: "If he hadn't forgotten to set his alarm last night, he would be sitting in class right now." }
-      ];
+      function saveStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
 
-      // 3. 12 Tenses Reference Data
-      const TENSES_DB = [
-        { title: "1. Present Simple", formula: "S + V.1 (s/es)", desc: "ใช้กับข้อเท็จจริงทั่วไป นิสัย หรือกิจวัตรประจำวัน (every day, always, usually)", example: "She studies mechanical engineering at SUT." },
-        { title: "2. Present Continuous", formula: "S + is/am/are + V.ing", desc: "ใช้กับเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด (now, right now, at the moment)", example: "I am typing English vocabulary right now." },
-        { title: "3. Present Perfect", formula: "S + has/have + V.3", desc: "ใช้กับเหตุการณ์ที่เกิดในอดีตและดำเนินต่อเนื่องมาถึงปัจจุบัน หรือเพิ่งจบลง (since, for, already, yet)", example: "We have lived in Thailand for five years." },
-        { title: "4. Present Perfect Continuous", formula: "S + has/have + been + V.ing", desc: "เน้นความต่อเนื่องของเหตุการณ์จากอดีตจนถึงวินาทีนี้แบบไม่หยุดพัก", example: "He has been practicing guitar for two hours." },
-        { title: "5. Past Simple", formula: "S + V.2", desc: "ใช้กับเหตุการณ์ที่เกิดขึ้นและจบลงไปแล้วในอดีต (yesterday, last night, in 2020, ago)", example: "I visited Bangkok last month." },
-        { title: "6. Past Continuous", formula: "S + was/were + V.ing", desc: "กำลังทำบางอย่างอยู่ในอดีต (มักมีเหตุการณ์สั้น Past Simple มาแทรก)", example: "I was sleeping when the phone rang." },
-        { title: "7. Past Perfect", formula: "S + had + V.3", desc: "เหตุการณ์ที่เกิดขึ้นและจบก่อนอีกเหตุการณ์หนึ่งในอดีต (ใช้คู่กับ Past Simple)", example: "The train had left before we arrived at the station." },
-        { title: "8. Past Perfect Continuous", formula: "S + had + been + V.ing", desc: "ทำบางอย่างต่อเนื่องในอดีตจนกระทั่งอีกเหตุการณ์เกิดแทรก", example: "She had been waiting for an hour before the bus came." },
-        { title: "9. Future Simple", formula: "S + will + V.inf", desc: "ใช้กับการตัดสินใจทันที การคาดคะเน หรืออนาคตทั่วไป (tomorrow, next week, soon)", example: "I will upload the updated file to GitHub tonight." },
-        { title: "10. Future Continuous", formula: "S + will + be + V.ing", desc: "กำลังทำบางอย่างอยู่ ณ เวลาที่ระบุชัดเจนในอนาคต", example: "Tomorrow at 9 AM, I will be taking an exam." },
-        { title: "11. Future Perfect", formula: "S + will + have + V.3", desc: "จะทำบางอย่างเสร็จสมบูรณ์ก่อนเวลาหนึ่งในอนาคต (by tomorrow, by next year)", example: "By next year, I will have memorized 2,000 words." },
-        { title: "12. Future Perfect Continuous", formula: "S + will + have + been + V.ing", desc: "จะทำบางอย่างต่อเนื่องครบระยะเวลาหนึ่งในอนาคต", example: "Next month, we will have been studying together for a year." }
-      ];
+      // App State
+      let customWords = loadStorage("ed_custom_words_v2", []);
+      let totalSecondsPlayed = loadStorage("ed_total_seconds_v2", 0);
+      let globalScore = loadStorage("ed_global_score_v2", 0);
+      let savedApiKey = loadStorage("ed_gemini_api_key_v2", "");
+      let audioMode = "tts"; // 'tts' or 'online'
 
-      // 4. 24 Interactive Tense Quiz Questions (2 per Tense)
-      const TENSE_QUIZ_DB = [
-        { cat: "Present Simple", q: "She ______ mechanical engineering at SUT every weekday.", th: "เธอเรียนวิศวกรรมเครื่องกลที่ มทส. ทุกวันธรรมดา", options: ["study", "studies", "is studying", "studied"], ans: 1, exp: "มีคำบอกเวลา 'every weekday' (กิจวัตรประจำวัน) ใช้ Present Simple และประธานเอกพจน์ (She) กริยาต้องเติม -es -> studies" },
-        { cat: "Present Simple", q: "Water ______ at 100 degrees Celsius under standard pressure.", th: "น้ำเดือดที่อุณหภูมิ 100 องศาเซลเซียสภายใต้ความดันมาตรฐาน", options: ["boil", "boils", "is boiling", "has boiled"], ans: 1, exp: "เป็นข้อเท็จจริงทางวิทยาศาสตร์ ใช้ Present Simple (Water เป็นนามนับไม่ได้เอกพจน์ -> boils)" },
-        { cat: "Present Continuous", q: "Please be quiet! The students ______ their midterm exam right now.", th: "กรุณาเงียบหน่อย! นักศึกษากำลังทำข้อสอบกลางภาคอยู่ในขณะนี้", options: ["take", "took", "are taking", "have taken"], ans: 2, exp: "มีคำว่า 'right now' (กำลังเกิดขึ้นตอนนี้) จึงใช้ Present Continuous (are taking)" },
-        { cat: "Present Continuous", q: "Look! It ______ heavily outside, so take an umbrella.", th: "ดูสิ! ข้างนอกฝนกำลังตกหนักเลย เอาร่มไปด้วยนะ", options: ["rains", "is raining", "rained", "will rain"], ans: 1, exp: "คำอุทาน 'Look!' บ่งบอกว่าเหตุการณ์กำลังเกิดขึ้นต่อหน้าต่อตา ใช้ Present Continuous (is raining)" },
-        { cat: "Present Perfect", q: "We ______ in Nakhon Ratchasima for three years.", th: "พวกเราอาศัยอยู่ที่นครราชสีมามาเป็นเวลา 3 ปีแล้ว", options: ["live", "lived", "have lived", "are living"], ans: 2, exp: "มีคำว่า 'for three years' (เกิดในอดีตและยังอยู่จนถึงปัจจุบัน) ใช้ Present Perfect (have lived)" },
-        { cat: "Present Perfect", q: "He ______ already ______ his laboratory report.", th: "เขาทำรายงานปฏิบัติการของเขาเสร็จเรียบร้อยแล้ว", options: ["has / finished", "have / finished", "did / finish", "is / finishing"], ans: 0, exp: "มีคำว่า 'already' (เรียบร้อยแล้ว) และประธานคือ He จึงใช้ has + V.3 (has finished)" },
-        { cat: "Present Perfect Continuous", q: "You look exhausted! How long ______ you ______?", th: "คุณดูเหนื่อยมากเลย! คุณฝึกซ้อมมานานแค่ไหนแล้ว?", options: ["do / practice", "did / practice", "have / been practicing", "are / practicing"], ans: 2, exp: "ถามถึงระยะเวลาที่ทำต่อเนื่องมาจนถึงปัจจุบันและเห็นผลลัพธ์ความเหนื่อย ใช้ Present Perfect Continuous" },
-        { cat: "Present Perfect Continuous", q: "She ______ the guitar since 6 o'clock this evening.", th: "เธอเล่นกีตาร์ต่อเนื่องมาตั้งแต่หกโมงเย็นแล้ว", options: ["plays", "played", "has been playing", "will play"], ans: 2, exp: "มี 'since 6 o'clock' เน้นความต่อเนื่องของการกระทำจนถึงตอนนี้ ใช้ has been playing" },
-        { cat: "Past Simple", q: "Yesterday, our team ______ the prototype in the workshop.", th: "เมื่อวานนี้ทีมของเราได้ทดสอบต้นแบบในโรงฝึกงาน", options: ["test", "tests", "tested", "have tested"], ans: 2, exp: "มีคำบอกเวลาชัดเจนในอดีต 'Yesterday' ใช้ Past Simple (V.2 -> tested)" },
-        { cat: "Past Simple", q: "Where ______ you ______ your charger last night?", th: "เมื่อคืนคุณวางสายชาร์จไว้ที่ไหน?", options: ["do / put", "did / put", "have / put", "were / putting"], ans: 1, exp: "ประโยคคำถามในอดีต ('last night') ใช้กริยาช่วย did + V.inf (did / put)" },
-        { cat: "Past Continuous", q: "While I ______ home, it suddenly started raining.", th: "ขณะที่ฉันกำลังเดินกลับบ้าน ฝนก็ตกลงมาอย่างกะทันหัน", options: ["walked", "am walking", "was walking", "have walked"], ans: 2, exp: "เหตุการณ์ที่กำลังดำเนินอยู่ในอดีต ('While...') แล้วมีเหตุการณ์สั้น (started) มาแทรก ใช้ Past Continuous (was walking)" },
-        { cat: "Past Continuous", q: "At 8 PM last night, they ______ for the dynamics exam.", th: "ตอนสองทุ่มเมื่อคืน พวกเขากำลังติวหนังสือสอบวิชาพลศาสตร์อยู่", options: ["studied", "were studying", "are studying", "had studied"], ans: 1, exp: "ระบุเวลาเฉพาะเจาะจงในอดีต ('At 8 PM last night') ใช้ Past Continuous (were studying)" },
-        { cat: "Past Perfect", q: "By the time we arrived at the station, the train ______ already ______.", th: "เมื่อพวกเราไปถึงสถานี รถไฟก็ได้ออกไปแล้วเรียบร้อย", options: ["has / left", "had / left", "was / leaving", "did / leave"], ans: 1, exp: "เหตุการณ์ที่เกิดจบก่อนอีกเหตุการณ์ในอดีต (รถไฟออกก่อนที่เราจะไปถึง) ใช้ Past Perfect (had left)" },
-        { cat: "Past Perfect", q: "She realized she ______ her student ID card at the dormitory.", th: "เธอนึกขึ้นได้ว่าเธอลืมบัตรนักศึกษาไว้ที่หอพัก (ลืมก่อนหน้าที่จะนึกได้)", options: ["leaves", "left", "had left", "was leaving"], ans: 2, exp: "การลืมบัตรเกิดขึ้นก่อนการนึกขึ้นได้ (realized = V.2) จึงใช้ Past Perfect (had left)" },
-        { cat: "Past Perfect Continuous", q: "They ______ for two hours before the rescue team finally arrived.", th: "พวกเขารอคอยอย่างต่อเนื่องมาเป็นเวลา 2 ชั่วโมงก่อนที่ทีมกู้ภัยจะมาถึง", options: ["waited", "have waited", "had been waiting", "were waiting"], ans: 2, exp: "ทำต่อเนื่องในอดีต ('for two hours') จนกระทั่งอีกเหตุการณ์ในอดีตเกิดแทรก ('before ... arrived') ใช้ had been waiting" },
-        { cat: "Past Perfect Continuous", q: "His eyes were red because he ______ at the screen all night.", th: "ตาของเขาแดงก่ำเพราะเขาจ้องหน้าจอมาตลอดทั้งคืนก่อนหน้านั้น", options: ["had been staring", "has been staring", "stares", "is staring"], ans: 0, exp: "สาเหตุที่ทำต่อเนื่องในอดีตส่งผลให้ตาแดงในอดีต (were red) ใช้ Past Perfect Continuous (had been staring)" },
-        { cat: "Future Simple", q: "I promise I ______ you the lecture notes tonight.", th: "ฉันสัญญาว่าคืนนี้ฉันจะส่งเลคเชอร์ให้คุณ", options: ["send", "sent", "will send", "am sending"], ans: 2, exp: "คำสัญญา ('I promise') และอนาคต ('tonight') ใช้ Future Simple (will send)" },
-        { cat: "Future Simple", q: "Don't worry about the heavy box; I ______ you carry it.", th: "ไม่ต้องห่วงเรื่องกล่องหนัก เดี๋ยวฉันช่วยคุณยกเอง", options: ["help", "helped", "will help", "have helped"], ans: 2, exp: "การตัดสินใจเสนอความช่วยเหลือทันทีในขณะที่พูด ใช้ will + V.inf (will help)" },
-        { cat: "Future Continuous", q: "Tomorrow at 10 AM, we ______ in the fluid mechanics lab.", th: "พรุ่งนี้ตอนสิบโมงเช้า พวกเราจะกำลังทำการทดลองอยู่ในแล็บกลศาสตร์ของไหล", options: ["will work", "will be working", "worked", "have worked"], ans: 1, exp: "ระบุเวลาที่กำลังทำอยู่ ณ จุดหนึ่งในอนาคต ('Tomorrow at 10 AM') ใช้ Future Continuous (will be working)" },
-        { cat: "Future Continuous", q: "This time next week, I ______ on the beach in Phuket.", th: "เวลานี้ในสัปดาห์หน้า ฉันคงกำลังพักผ่อนอยู่บนชายหาดที่ภูเก็ต", options: ["relax", "relaxed", "will be relaxing", "will have relaxed"], ans: 2, exp: "วลี 'This time next week' บอกเหตุการณ์ที่จะกำลังดำเนินอยู่ในอนาคต ใช้ will be relaxing" },
-        { cat: "Future Perfect", q: "By the end of this month, she ______ 500 new English words.", th: "ภายในสิ้นเดือนนี้ เธอจะท่องคำศัพท์ภาษาอังกฤษใหม่ครบ 500 คำ", options: ["memorizes", "will memorize", "will have memorized", "is memorizing"], ans: 2, exp: "มีคำว่า 'By the end of...' (เสร็จสมบูรณ์ก่อนเวลาหนึ่งในอนาคต) ใช้ Future Perfect (will have memorized)" },
-        { cat: "Future Perfect", q: "The mechanics ______ the engine before the race starts tomorrow.", th: "ช่างเครื่องจะซ่อมเครื่องยนต์เสร็จเรียบร้อยก่อนการแข่งขันจะเริ่มในวันพรุ่งนี้", options: ["will repair", "will have repaired", "repaired", "are repairing"], ans: 1, exp: "เสร็จสิ้นสมบูรณ์ก่อนอีกเหตุการณ์ในอนาคต ('before the race starts') ใช้ will have repaired" },
-        { cat: "Future Perfect Continuous", q: "By next June, I ______ mechanical engineering for three years.", th: "เมื่อถึงเดือนมิถุนายนปีหน้า ฉันก็จะเรียนวิศวกรรมเครื่องกลครบ 3 ปีเต็ม", options: ["will study", "will be studying", "will have been studying", "studied"], ans: 2, exp: "มีทั้งจุดเวลาในอนาคต ('By next June') และระยะเวลาต่อเนื่อง ('for three years') ใช้ Future Perfect Continuous" },
-        { cat: "Future Perfect Continuous", q: "At 5 PM, he ______ on this code for six straight hours.", th: "เมื่อถึงเวลาห้าโมงเย็น เขาจะเขียนโค้ดนี้ต่อเนื่องครบ 6 ชั่วโมงเต็ม", options: ["will have been working", "will work", "is working", "has worked"], ans: 0, exp: "เน้นระยะเวลาต่อเนื่อง ('for six straight hours') จนถึงจุดหนึ่งในอนาคต ('At 5 PM') ใช้ will have been working" }
-      ];
+      // Setup Selections
+      let selectedCount = 20;
+      let selectedLevel = "all";
+      let selectedCategory = "all";
+      let selectedAZLetter = "A";
 
-      // 5. State Management
-      const STORAGE_KEYS = {
-        CUSTOM: 'eng_dd_custom_words_v2',
-        SCORE: 'eng_dd_global_score_v2',
-        TIME: 'eng_dd_total_seconds_v2',
-        API_KEY: 'eng_dd_gemini_api_key_v2'
-      };
-
-      let customWords = [];
-      try {
-        customWords = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM) || '[]');
-      } catch (e) { customWords = []; }
-
-      let allWords = [...BUILTIN_WORDS, ...customWords];
-      let globalScore = parseInt(localStorage.getItem(STORAGE_KEYS.SCORE) || '0', 10) || 0;
-      let totalActiveSeconds = parseInt(localStorage.getItem(STORAGE_KEYS.TIME) || '0', 10) || 0;
-      let geminiApiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
-
-      // Setup Filter State
-      let setupCount = 20;
-      let setupLevel = 'all';
-      let setupCat = 'all';
-      let setupLetter = 'A';
-      let audioMode = 'tts'; // 'tts' or 'online'
-
-      // Typing Game Session State
-      let gameQueue = [];
-      let currentIndex = 0;
-      let sessionScore = 0;
+      // Active Typing Session
+      let sessionQueue = [];
+      let currentIdx = 0;
+      let currentWordObj = null;
+      let hintLevel = 0;
       let streak = 0;
-      let hintRevealedCount = 0;
+      let sessionScore = 0;
       let sessionSeconds = 0;
-      let sessionTimerInterval = null;
-      let isAnsweringLocked = false;
+      let sessionTimer = null;
 
-      // Dictation & Grammar State
-      let currentDictItem = DICTATION_DB[0];
-      let gramSubMode = 'prompt'; // 'prompt' or 'free'
-      let currentGramItem = GRAMMAR_DB[0];
-      let currentGramFilteredIndex = 0;
+      // Dictation & Grammar Indices
+      let currentDictObj = DICTATION_DB[0];
+      let currentGramIdx = 0;
 
-      // Tense Quiz State
-      let tqIndex = 0;
-      let tqCorrect = 0;
-      let tqWrong = 0;
-      let tqAnswered = false;
+      // Merge Built-in + External Databases + Custom Words
+      function getMasterVocabulary() {
+        const map = new Map();
+        const addItem = (item, isCustom = false) => {
+          if (!item || !item.word) return;
+          const key = item.word.trim().toLowerCase();
+          if (!map.has(key) || isCustom) {
+            map.set(key, {
+              word: item.word.trim(),
+              meaning: item.meaning || "",
+              pos: item.pos || "Word",
+              level: item.level || "medium",
+              category: isCustom ? "custom" : (item.category || "daily"),
+              example: item.example || "",
+              isCustom
+            });
+          }
+        };
 
-      // 6. Helper Functions
+        BUILTIN_WORDS.forEach(w => addItem(w, false));
+
+        if (Array.isArray(window.EXTRA_VOCAB_DATA)) {
+          window.EXTRA_VOCAB_DATA.forEach(w => addItem(w, false));
+        }
+
+        if (Array.isArray(window.EXTRA_VOCAB_DATA_2)) {
+          window.EXTRA_VOCAB_DATA_2.forEach(w => addItem(w, false));
+        }
+
+        customWords.forEach(w => addItem(w, true));
+        return Array.from(map.values());
+      }
+
       function showToast(msg) {
-        const el = document.getElementById('toastBox');
+        const el = document.getElementById("toastBox");
         el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2600);
       }
 
       function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
       }
 
-      function updateHeaderStats() {
-        document.getElementById('globalScoreDisplay').textContent = globalScore;
-        document.getElementById('totalTimeDisplay').textContent = formatTime(totalActiveSeconds);
-        document.getElementById('dbStatusBadge').textContent = `📚 คลังศัพท์พร้อมใช้งาน (${allWords.length} คำ)`;
-        document.getElementById('totalVocabPill').textContent = `คลังศัพท์ ${allWords.length} คำ`;
-      }
-
+      // Speech Synthesis & Online Audio Fallback
       function speakText(text, rate = 0.95) {
         if (!text) return;
-        try {
-          if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = 'en-US';
-            utter.rate = rate;
-            const voices = window.speechSynthesis.getVoices();
-            const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('en-us')) ||
-                            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-            if (enVoice) utter.voice = enVoice;
-            window.speechSynthesis.speak(utter);
-          } else {
-            showToast('เบราว์เซอร์นี้ไม่รองรับเสียงพูดในเครื่อง');
-          }
-        } catch (err) {
-          showToast('ไม่สามารถเล่นเสียงได้ในขณะนี้');
+        if (audioMode === "online" && !text.includes(" ")) {
+          const clean = encodeURIComponent(text.toLowerCase().trim());
+          const audio = new Audio(`https://dict.youdao.com/dictvoice?audio=${clean}&type=2`);
+          audio.play().catch(() => fallbackTTS(text, rate));
+        } else {
+          fallbackTTS(text, rate);
         }
       }
 
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      function fallbackTTS(text, rate) {
+        if (!("speechSynthesis" in window)) {
+          showToast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
       }
 
-      // 7. Setup Options Configuration
-      const COUNT_OPTIONS = [
-        { val: 10, title: '10 คำ', sub: 'วอร์มอัพ' },
-        { val: 20, title: '20 คำ', sub: 'มาตรฐาน' },
-        { val: 30, title: '30 คำ', sub: 'กำลังดี' },
-        { val: 50, title: '50 คำ', sub: 'จัดเต็ม' },
-        { val: 100, title: '100 คำ', sub: 'มาราธอน' },
-        { val: 99999, title: 'ทั้งหมด', sub: 'เล่นรวดเดียว' }
-      ];
-
-      const LEVEL_OPTIONS = [
-        { val: 'all', title: '🎯 ทุกระดับ', sub: 'คละความยาก' },
-        { val: 'easy', title: '🌱 ง่าย', sub: 'พื้นฐาน A1-A2' },
-        { val: 'medium', title: '🌿 กลาง', sub: 'ทั่วไป B1-B2' },
-        { val: 'hard', title: '🔥 ยาก', sub: 'ระดับสูง C1' },
-        { val: 'native', title: '👑 เจ้าของภาษา', sub: 'สำนวน/ขั้นสูง' }
-      ];
-
-      const CAT_OPTIONS = [
-        { val: 'all', title: '🌐 รวมทุกหมวด', sub: 'สุ่มคำศัพท์ทุกประเภท' },
-        { val: 'az', title: '🔤 หมวด A - Z', sub: 'เลือกตัวอักษรขึ้นต้น' },
-        { val: 'daily', title: '🏠 ชีวิตประจำวัน', sub: 'ของใช้ กิจวัตร' },
-        { val: 'objects', title: '🎒 สิ่งของรอบตัว', sub: 'อุปกรณ์ เครื่องมือ' },
-        { val: 'animals', title: '🦁 สัตว์โลก', sub: 'สัตว์บก สัตว์น้ำ' },
-        { val: 'food', title: '🍜 อาหาร & เครื่องดื่ม', sub: 'ของกิน รสชาติ' },
-        { val: 'nature', title: '🌿 ธรรมชาติ & โลก', sub: 'ภูมิศาสตร์ อากาศ' },
-        { val: 'verbs_adj', title: '⚡ กริยา & คำคุณศัพท์', sub: 'การกระทำ ลักษณะ' },
-        { val: 'slang', title: '💬 สแลง & สำนวน', sub: 'ภาษาพูดเจ้าของภาษา' },
-        { val: 'jobs', title: '💼 อาชีพ & การงาน', sub: 'ตำแหน่งหน้าที่' },
-        { val: 'body', title: '🫀 ร่างกาย & สุขภาพ', sub: 'อวัยวะ อาการ' },
-        { val: 'emotions', title: '😊 อารมณ์ & นิสัย', sub: 'ความรู้สึก บุคลิก' },
-        { val: 'travel', title: '✈️ การเดินทาง & ท่องเที่ยว', sub: 'สนามบิน โรงแรม' },
-        { val: 'education', title: '🎓 การศึกษา & วิชาการ', sub: 'มหาลัย วิจัย' },
-        { val: 'tech', title: '💻 เทคโนโลยี & ไอที', sub: 'คอมพิวเตอร์ โค้ด' }
-      ];
-
+      // Filter Words Based on Step 2 & Step 3
       function getFilteredWords() {
-        return allWords.filter(item => {
-          if (setupLevel !== 'all' && item.level !== setupLevel) return false;
-          if (setupCat === 'az') {
-            return item.word.trim().toUpperCase().startsWith(setupLetter);
-          } else if (setupCat !== 'all') {
-            return item.category === setupCat;
+        const all = getMasterVocabulary();
+        return all.filter(item => {
+          const levelOk = selectedLevel === "all" || item.level === selectedLevel;
+          if (!levelOk) return false;
+          if (selectedCategory === "all") return true;
+          if (selectedCategory === "az") {
+            return item.word.toUpperCase().startsWith(selectedAZLetter);
           }
-          return true;
+          if (selectedCategory === "custom") {
+            return item.isCustom === true;
+          }
+          return item.category === selectedCategory;
         });
       }
 
-      function renderSetupGrids() {
-        const countGrid = document.getElementById('countGrid');
-        countGrid.innerHTML = '';
-        COUNT_OPTIONS.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'option-card' + (setupCount === opt.val ? ' selected' : '');
-          btn.innerHTML = `<div class="option-main">${opt.title}</div><div class="option-sub">${opt.sub}</div>`;
-          btn.onclick = () => {
-            setupCount = opt.val;
-            document.getElementById('selectedCountLabel').textContent = opt.val === 99999 ? 'เล่นทั้งหมดที่มี' : `เล่นทั้งหมด ${opt.val} คำ`;
-            renderSetupGrids();
-          };
-          countGrid.appendChild(btn);
-        });
+      // Render Setup Screen (Classic 3-Step Cards)
+      function renderSetupUI() {
+        const all = getMasterVocabulary();
+        const extra1 = Array.isArray(window.EXTRA_VOCAB_DATA) ? window.EXTRA_VOCAB_DATA.length : 0;
+        const extra2 = Array.isArray(window.EXTRA_VOCAB_DATA_2) ? window.EXTRA_VOCAB_DATA_2.length : 0;
+        const extraLoaded = extra1 + extra2;
 
-        const levelGrid = document.getElementById('levelGrid');
-        levelGrid.innerHTML = '';
-        LEVEL_OPTIONS.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'option-card' + (setupLevel === opt.val ? ' selected' : '');
-          btn.innerHTML = `<div class="option-main">${opt.title}</div><div class="option-sub">${opt.sub}</div>`;
-          btn.onclick = () => {
-            setupLevel = opt.val;
-            document.getElementById('selectedLevelLabel').textContent = `ระดับ: ${opt.title}`;
-            renderSetupGrids();
-          };
-          levelGrid.appendChild(btn);
-        });
+        document.getElementById("totalVocabPill").textContent = `คลังศัพท์ ${all.length.toLocaleString()} คำ`;
+        document.getElementById("dbStatusBadge").textContent = extraLoaded > 0
+          ? `📚 คลังหลัก + เสริม (${all.length} คำ)`
+          : `📚 คลังศัพท์ครบชุด (${all.length.toLocaleString()} คำ)`;
 
-        const catGrid = document.getElementById('catGrid');
-        catGrid.innerHTML = '';
-        CAT_OPTIONS.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'option-card' + (setupCat === opt.val ? ' selected' : '');
-          btn.innerHTML = `<div class="option-main">${opt.title}</div><div class="option-sub">${opt.sub}</div>`;
-          btn.onclick = () => {
-            setupCat = opt.val;
-            const azBox = document.getElementById('azSelectorBox');
-            if (setupCat === 'az') azBox.classList.add('show');
-            else azBox.classList.remove('show');
-            renderSetupGrids();
-          };
-          catGrid.appendChild(btn);
-        });
+        // Step 1: Counts
+        const counts = [
+          { val: 10, title: "10", sub: "คำ" },
+          { val: 20, title: "20", sub: "คำ" },
+          { val: 30, title: "30", sub: "คำ" },
+          { val: 50, title: "50", sub: "คำ" },
+          { val: 100, title: "100", sub: "คำ" },
+          { val: 0, title: "∞", sub: "อินฟินิตี้" }
+        ];
+        const countGrid = document.getElementById("countGrid");
+        countGrid.innerHTML = counts.map(c => `
+          <button type="button" class="option-card ${selectedCount === c.val ? 'selected' : ''}" data-count="${c.val}">
+            <span class="option-main">${c.title}</span>
+            <span class="option-sub">${c.sub}</span>
+          </button>
+        `).join("");
 
-        const azGrid = document.getElementById('azGrid');
-        azGrid.innerHTML = '';
-        'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(ch => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'az-btn' + (setupLetter === ch ? ' selected' : '');
-          btn.textContent = ch;
-          btn.onclick = () => {
-            setupLetter = ch;
-            renderSetupGrids();
-          };
-          azGrid.appendChild(btn);
-        });
+        document.getElementById("selectedCountLabel").textContent =
+          selectedCount === 0 ? "เล่นแบบไม่จำกัด (อินฟินิตี้)" : `เล่นทั้งหมด ${selectedCount} คำ`;
 
-        const matched = getFilteredWords();
-        document.getElementById('filteredCountLabel').textContent = `พบคำศัพท์ในตัวเลือกนี้ ${matched.length} คำ`;
+        // Step 2: Levels
+        const levels = [
+          { id: "all", title: "🎯 ทุกระดับ", sub: "สุ่มปนทุกเลเวล" },
+          { id: "easy", title: "🌱 ง่าย", sub: "พื้นฐาน A1-A2" },
+          { id: "medium", title: "🌿 กลาง", sub: "ทั่วไป B1-B2" },
+          { id: "hard", title: "🔥 ยาก", sub: "ศัพท์สูง C1" },
+          { id: "native", title: "👑 เจ้าของภาษา", sub: "สำนวน & สละสลวย" }
+        ];
+        const levelGrid = document.getElementById("levelGrid");
+        levelGrid.innerHTML = levels.map(l => `
+          <button type="button" class="option-card ${selectedLevel === l.id ? 'selected' : ''}" data-level="${l.id}">
+            <span class="option-main">${l.title}</span>
+            <span class="option-sub">${l.sub}</span>
+          </button>
+        `).join("");
+
+        const activeLvlObj = levels.find(l => l.id === selectedLevel);
+        document.getElementById("selectedLevelLabel").textContent = `ระดับ: ${activeLvlObj ? activeLvlObj.title : 'ทุกระดับ'}`;
+
+        // Step 3: Categories (Classic + New Extra Categories)
+        const categories = [
+          { id: "all", title: "📚 รวมทุกหมวด", sub: "คลังศัพท์ทั้งหมด" },
+          { id: "az", title: "🔤 หมวด A-Z", sub: "เลือกตัวอักษรขึ้นต้น" },
+          { id: "slang", title: "🔥 คำแสลง", sub: "Slang & สำนวนฮิต" },
+          { id: "animals", title: "🐾 สัตว์", sub: "Animals" },
+          { id: "daily", title: "🏠 ชีวิตประจำวัน", sub: "Daily Life" },
+          { id: "objects", title: "🎒 ของใช้", sub: "Objects & Items" },
+          { id: "food", title: "🍜 อาหาร", sub: "Food & Drink" },
+          { id: "nature", title: "🌿 ธรรมชาติ", sub: "Nature & Places" },
+          { id: "verbs_adj", title: "⚡ กริยา/คุณศัพท์", sub: "Verbs & Adj." },
+          { id: "jobs", title: "💼 อาชีพ", sub: "Jobs & Careers" },
+          { id: "body", title: "🫀 ร่างกาย & สุขภาพ", sub: "Body & Health" },
+          { id: "emotions", title: "😊 อารมณ์ & นิสัย", sub: "Emotions" },
+          { id: "travel", title: "✈️ การเดินทาง", sub: "Travel" },
+          { id: "education", title: "🎓 การศึกษา", sub: "Education" },
+          { id: "tech", title: "💻 เทคโนโลยี", sub: "Tech & IT" },
+          { id: "custom", title: "⭐ คำศัพท์ของฉัน", sub: `ที่เพิ่มเอง (${customWords.length})` }
+        ];
+        const catGrid = document.getElementById("catGrid");
+        catGrid.innerHTML = categories.map(cat => `
+          <button type="button" class="option-card ${selectedCategory === cat.id ? 'selected' : ''}" data-cat="${cat.id}">
+            <span class="option-main">${cat.title}</span>
+            <span class="option-sub">${cat.sub}</span>
+          </button>
+        `).join("");
+
+        // A-Z Selector Visibility
+        const azBox = document.getElementById("azSelectorBox");
+        if (selectedCategory === "az") {
+          azBox.classList.add("show");
+          const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+          document.getElementById("azGrid").innerHTML = letters.map(ch => `
+            <button type="button" class="az-btn ${selectedAZLetter === ch ? 'selected' : ''}" data-az="${ch}">${ch}</button>
+          `).join("");
+        } else {
+          azBox.classList.remove("show");
+        }
+
+        const filtered = getFilteredWords();
+        document.getElementById("filteredCountLabel").textContent = `พบคำศัพท์ในตัวเลือกนี้ ${filtered.length} คำ`;
       }
 
-      // 8. Typing Game Logic
-      function getLevelBadgeText(lvl) {
-        const found = LEVEL_OPTIONS.find(x => x.val === lvl);
-        return found ? found.title : '🌱 ง่าย';
-      }
-
-      function getCatTitleText(cat) {
-        if (cat === 'az') return `🔤 หมวดตัวอักษร ${setupLetter}`;
-        const found = CAT_OPTIONS.find(x => x.val === cat);
-        return found ? found.title : '🌐 รวมทุกหมวด';
-      }
-
-      function buildDashedMask(word, revealedCount) {
-        let letterIdx = 0;
-        return word.split('').map(ch => {
-          if (ch === ' ') return '   ';
-          if (ch === '-') return '-';
-          const show = letterIdx < revealedCount;
-          letterIdx++;
-          return show ? ch.toUpperCase() : '_';
-        }).join(' ');
-      }
-
+      // Start Typing Game Session
       function startTypingGame() {
         const pool = getFilteredWords();
         if (pool.length === 0) {
-          showToast('ไม่พบคำศัพท์ในหมวด/ระดับที่เลือก กรุณาเปลี่ยนตัวเลือก');
+          showToast("ไม่พบคำศัพท์ในหมวดหมู่/ระดับที่เลือก กรุณาเลือกใหม่");
           return;
         }
+
+        // Shuffle pool
         const shuffled = [...pool].sort(() => Math.random() - 0.5);
-        gameQueue = setupCount === 99999 ? shuffled : shuffled.slice(0, setupCount);
-        currentIndex = 0;
-        sessionScore = 0;
+        sessionQueue = selectedCount === 0 ? shuffled : shuffled.slice(0, Math.min(selectedCount, shuffled.length));
+        currentIdx = 0;
         streak = 0;
+        sessionScore = 0;
         sessionSeconds = 0;
 
-        document.getElementById('typingSetupView').classList.add('hidden');
-        document.getElementById('typingPlayView').classList.remove('hidden');
-        document.getElementById('playCatPill').textContent = getCatTitleText(setupCat);
-        document.getElementById('playLevelPill').textContent = getLevelBadgeText(setupLevel);
+        document.getElementById("typingSetupView").classList.add("hidden");
+        document.getElementById("typingPlayView").classList.remove("hidden");
 
-        clearInterval(sessionTimerInterval);
-        sessionTimerInterval = setInterval(() => {
+        document.getElementById("playCatPill").textContent = selectedCategory === "all" ? "รวมทุกหมวด" : selectedCategory.toUpperCase();
+        document.getElementById("playLevelPill").textContent = selectedLevel === "all" ? "🎯 ทุกระดับ" : selectedLevel.toUpperCase();
+
+        clearInterval(sessionTimer);
+        sessionTimer = setInterval(() => {
           sessionSeconds++;
-          totalActiveSeconds++;
-          localStorage.setItem(STORAGE_KEYS.TIME, String(totalActiveSeconds));
-          document.getElementById('sessionTimerDisplay').textContent = formatTime(sessionSeconds);
-          document.getElementById('totalTimeDisplay').textContent = formatTime(totalActiveSeconds);
+          totalSecondsPlayed++;
+          document.getElementById("sessionTimerDisplay").textContent = formatTime(sessionSeconds);
+          document.getElementById("totalTimeDisplay").textContent = formatTime(totalSecondsPlayed);
+          if (totalSecondsPlayed % 5 === 0) {
+            saveStorage("ed_total_seconds_v2", totalSecondsPlayed);
+          }
         }, 1000);
 
         loadCurrentWord();
       }
 
-      function endTypingGame() {
-        clearInterval(sessionTimerInterval);
-        document.getElementById('typingPlayView').classList.add('hidden');
-        document.getElementById('typingSetupView').classList.remove('hidden');
-        showToast(`จบเกม! ได้คะแนนรอบนี้ ${sessionScore} คะแนน`);
+      function loadCurrentWord() {
+        if (currentIdx >= sessionQueue.length) {
+          if (selectedCount === 0) {
+            sessionQueue = [...getFilteredWords()].sort(() => Math.random() - 0.5);
+            currentIdx = 0;
+          } else {
+            endTypingGame(true);
+            return;
+          }
+        }
+
+        currentWordObj = sessionQueue[currentIdx];
+        hintLevel = 0;
+
+        const levelMap = {
+          easy: "🌱 ง่าย",
+          medium: "🌿 กลาง",
+          hard: "🔥 ยาก",
+          native: "👑 เจ้าของภาษา"
+        };
+
+        document.getElementById("playProgressPill").textContent =
+          selectedCount === 0 ? `ข้อที่ ${currentIdx + 1} / ∞` : `ข้อที่ ${currentIdx + 1} / ${sessionQueue.length}`;
+        document.getElementById("streakDisplay").textContent = streak;
+        document.getElementById("sessionScoreDisplay").textContent = sessionScore;
+
+        document.getElementById("cardLevelBadge").textContent = levelMap[currentWordObj.level] || "🌿 กลาง";
+        document.getElementById("cardPosBadge").textContent = currentWordObj.pos || "Word";
+        document.getElementById("cardMeaning").textContent = currentWordObj.meaning;
+
+        const target = currentWordObj.word;
+        const firstChar = target.charAt(0).toUpperCase();
+        document.getElementById("cardHintText").textContent = `ขึ้นต้นด้วย '${firstChar}' (${target.length} ตัวอักษร)`;
+
+        const input = document.getElementById("typingInput");
+        input.value = "";
+        input.classList.remove("wrong", "correct");
+        updateDashedSlots();
+
+        const fb = document.getElementById("typingFeedback");
+        fb.className = "feedback-banner";
+        fb.textContent = "";
+
+        if (document.getElementById("chkAutoSpeak").checked) {
+          speakText(target);
+        }
+
+        setTimeout(() => input.focus(), 50);
       }
 
-      function loadCurrentWord() {
-        if (currentIndex >= gameQueue.length) {
-          clearInterval(sessionTimerInterval);
-          showToast(`🎉 ยอดเยี่ยม! เล่นครบ ${gameQueue.length} คำแล้ว (คะแนนรวมรอบนี้: ${sessionScore})`);
-          document.getElementById('typingPlayView').classList.add('hidden');
-          document.getElementById('typingSetupView').classList.remove('hidden');
+      function updateDashedSlots() {
+        const box = document.getElementById("cardDashedSlots");
+        if (!document.getElementById("chkShowDashes").checked || !currentWordObj) {
+          box.textContent = "";
           return;
         }
-
-        isAnsweringLocked = false;
-        const item = gameQueue[currentIndex];
-        hintRevealedCount = 0;
-
-        document.getElementById('playProgressPill').textContent = `ข้อที่ ${currentIndex + 1} / ${gameQueue.length}`;
-        document.getElementById('streakDisplay').textContent = streak;
-        document.getElementById('sessionScoreDisplay').textContent = sessionScore;
-        document.getElementById('cardLevelBadge').textContent = getLevelBadgeText(item.level);
-        document.getElementById('cardPosBadge').textContent = item.pos || 'Word';
-        document.getElementById('cardMeaning').textContent = item.meaning;
-
-        const firstChar = item.word.trim()[0].toUpperCase();
-        const pureLen = item.word.replace(/\s+/g, '').length;
-        document.getElementById('cardHintText').textContent = `ขึ้นต้นด้วย '${firstChar}' (${pureLen} ตัวอักษร)`;
-
-        const showDashes = document.getElementById('chkShowDashes').checked;
-        const slotsEl = document.getElementById('cardDashedSlots');
-        if (showDashes) {
-          slotsEl.textContent = buildDashedMask(item.word, 0);
-          slotsEl.classList.remove('hidden');
-        } else {
-          slotsEl.classList.add('hidden');
-        }
-
-        const inputEl = document.getElementById('typingInput');
-        inputEl.value = '';
-        inputEl.className = 'typing-input';
-        inputEl.focus();
-
-        const fb = document.getElementById('typingFeedback');
-        fb.className = 'feedback-banner';
-        fb.textContent = '';
-
-        if (document.getElementById('chkAutoSpeak').checked) {
-          speakText(item.word);
-        }
+        const target = currentWordObj.word;
+        const typed = document.getElementById("typingInput").value;
+        const chars = target.split("").map((ch, idx) => {
+          if (ch === " ") return " / ";
+          if (ch === "-") return "-";
+          if (idx < typed.length) return typed[idx];
+          if (idx < hintLevel) return ch;
+          return "_";
+        });
+        box.textContent = chars.join(" ");
       }
 
       function checkTypedWord() {
-        if (isAnsweringLocked) return;
-        const item = gameQueue[currentIndex];
-        const inputEl = document.getElementById('typingInput');
-        const userVal = inputEl.value.trim().toLowerCase();
-        const targetVal = item.word.trim().toLowerCase();
-        const fb = document.getElementById('typingFeedback');
+        if (!currentWordObj) return;
+        const input = document.getElementById("typingInput");
+        const userAns = input.value.trim().toLowerCase();
+        const correctAns = currentWordObj.word.trim().toLowerCase();
+        const fb = document.getElementById("typingFeedback");
 
-        if (!userVal) {
-          showToast('กรุณาพิมพ์คำศัพท์ก่อนส่งคำตอบ');
+        if (!userAns) {
+          showToast("กรุณาพิมพ์คำศัพท์ก่อนกดส่งคำตอบ");
           return;
         }
 
-        if (userVal === targetVal) {
-          isAnsweringLocked = true;
-          inputEl.className = 'typing-input correct';
-          const earned = Math.max(5, 10 - hintRevealedCount * 2);
-          sessionScore += earned;
-          globalScore += earned;
+        if (userAns === correctAns) {
+          input.classList.remove("wrong");
+          input.classList.add("correct");
           streak++;
-          localStorage.setItem(STORAGE_KEYS.SCORE, String(globalScore));
-          updateHeaderStats();
+          const pts = 10 + Math.min(streak * 2, 20);
+          sessionScore += pts;
+          globalScore += pts;
+          saveStorage("ed_global_score_v2", globalScore);
+          document.getElementById("globalScoreDisplay").textContent = globalScore;
+          document.getElementById("sessionScoreDisplay").textContent = sessionScore;
+          document.getElementById("streakDisplay").textContent = streak;
 
-          fb.style.background = 'var(--primary-light)';
-          fb.style.color = 'var(--primary)';
-          fb.innerHTML = `✅ ถูกต้อง! <b>${item.word}</b> (+${earned} คะแนน)<br><span style="font-weight:500; font-size:0.85rem;">ตัวอย่าง: "${item.example}"</span>`;
-          fb.classList.add('show');
-          speakText(item.word);
+          fb.className = "feedback-banner show pill-green";
+          fb.innerHTML = `✅ ถูกต้อง! <strong>${currentWordObj.word}</strong> (+${pts} คะแนน)${currentWordObj.example ? `<br><span style="font-weight:400; font-size:0.85rem;">ตัวอย่าง: ${currentWordObj.example}</span>` : ""}`;
+          speakText(currentWordObj.word);
 
           setTimeout(() => {
-            currentIndex++;
+            currentIdx++;
             loadCurrentWord();
-          }, 1150);
+          }, 1100);
         } else {
+          input.classList.add("wrong");
           streak = 0;
-          document.getElementById('streakDisplay').textContent = streak;
-          inputEl.className = 'typing-input wrong';
-          fb.style.background = 'var(--danger-bg)';
-          fb.style.color = 'var(--danger)';
-          fb.textContent = `❌ ยังไม่ตรง ลองพิมพ์ใหม่อีกครั้ง หรือกด "💡 ขอใบ้"`;
-          fb.classList.add('show');
+          document.getElementById("streakDisplay").textContent = 0;
+          fb.className = "feedback-banner show pill-danger";
+          fb.textContent = `❌ ยังไม่ถูก ลองพิมพ์ใหม่อีกครั้ง (คำใบ้: ขึ้นต้นด้วย '${currentWordObj.word.charAt(0).toUpperCase()}' มี ${currentWordObj.word.length} ตัวอักษร)`;
         }
       }
 
       function revealHint() {
-        const item = gameQueue[currentIndex];
-        hintRevealedCount++;
-        const slotsEl = document.getElementById('cardDashedSlots');
-        slotsEl.classList.remove('hidden');
-        slotsEl.textContent = buildDashedMask(item.word, hintRevealedCount);
-        document.getElementById('typingInput').focus();
+        if (!currentWordObj) return;
+        hintLevel = Math.min(hintLevel + 1, currentWordObj.word.length);
+        updateDashedSlots();
+        const revealed = currentWordObj.word.slice(0, hintLevel);
+        showToast(`คำใบ้: ${revealed}...`);
       }
 
-      function skipWord() {
-        if (isAnsweringLocked) return;
-        isAnsweringLocked = true;
-        const item = gameQueue[currentIndex];
+      function skipCurrentWord() {
+        if (!currentWordObj) return;
         streak = 0;
-        document.getElementById('streakDisplay').textContent = streak;
-        const fb = document.getElementById('typingFeedback');
-        fb.style.background = 'var(--warning-bg)';
-        fb.style.color = 'var(--warning)';
-        fb.innerHTML = `⏭ เฉลยคำนี้คือ: <b>${item.word}</b> — "${item.example}"`;
-        fb.classList.add('show');
-        speakText(item.word);
-
+        const fb = document.getElementById("typingFeedback");
+        fb.className = "feedback-banner show";
+        fb.style.background = "var(--warning-bg)";
+        fb.style.color = "var(--warning)";
+        fb.innerHTML = `⏭ เฉลยข้อนี้คือ: <strong>${currentWordObj.word}</strong> (${currentWordObj.meaning})`;
+        speakText(currentWordObj.word);
         setTimeout(() => {
-          currentIndex++;
+          currentIdx++;
           loadCurrentWord();
-        }, 1600);
+        }, 1300);
       }
 
-      // 9. Dictation Logic
-      function getFilteredDictationList() {
-        const lvl = document.getElementById('dictLevelFilter').value;
-        return lvl === 'all' ? DICTATION_DB : DICTATION_DB.filter(x => x.level === lvl);
+      function endTypingGame(completed = false) {
+        clearInterval(sessionTimer);
+        document.getElementById("typingPlayView").classList.add("hidden");
+        document.getElementById("typingSetupView").classList.remove("hidden");
+        renderSetupUI();
+        if (completed) {
+          showToast(`🎉 จบเกมแล้ว! ได้คะแนนรวม ${sessionScore} คะแนน`);
+        }
       }
 
-      function pickNewDictation() {
-        const list = getFilteredDictationList();
-        if (list.length === 0) return;
-        const idx = Math.floor(Math.random() * list.length);
-        currentDictItem = list[idx];
-        document.getElementById('dictProgressPill').textContent = `สุ่มจาก ${list.length} ประโยค (${getLevelBadgeText(currentDictItem.level)})`;
-        document.getElementById('dictInput').value = '';
-        document.getElementById('dictResultBox').classList.remove('show');
+      // Dictation Logic (80 Sentences with Non-Repeating Queue)
+      let dictUsedSet = new Set();
+      function pickDictationSentence() {
+        const lvl = document.getElementById("dictLevelFilter").value;
+        const pool = lvl === "all" ? DICTATION_DB : DICTATION_DB.filter(d => d.level === lvl);
+        let available = pool.filter(d => !dictUsedSet.has(d.en));
+        if (available.length === 0) {
+          pool.forEach(d => dictUsedSet.delete(d.en));
+          available = pool;
+        }
+        currentDictObj = available[Math.floor(Math.random() * available.length)] || DICTATION_DB[0];
+        dictUsedSet.add(currentDictObj.en);
+        const solvedInPool = pool.filter(d => dictUsedSet.has(d.en)).length;
+        document.getElementById("dictInput").value = "";
+        document.getElementById("dictResultBox").classList.remove("show");
+        document.getElementById("dictProgressPill").textContent = `${currentDictObj.level.toUpperCase()} (${solvedInPool}/${pool.length})`;
       }
 
       function checkDictation() {
-        const rawUser = document.getElementById('dictInput').value.trim();
-        if (!rawUser) {
-          showToast('กรุณาพิมพ์ประโยคที่ได้ยินก่อนตรวจ');
+        const user = document.getElementById("dictInput").value.trim();
+        if (!user) {
+          showToast("กรุณาพิมพ์ประโยคที่ได้ยินก่อนตรวจ");
           return;
         }
-        const clean = str => str.toLowerCase().replace(/[.,!?;:'"()-]/g, '').replace(/\s+/g, ' ').trim();
-        const uClean = clean(rawUser);
-        const tClean = clean(currentDictItem.en);
-        const resBox = document.getElementById('dictResultBox');
+        const norm = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, "").replace(/\s+/g, " ").trim();
+        const uClean = norm(user);
+        const tClean = norm(currentDictObj.en);
+        const box = document.getElementById("dictResultBox");
+        box.classList.add("show");
 
         if (uClean === tClean) {
           globalScore += 15;
-          localStorage.setItem(STORAGE_KEYS.SCORE, String(globalScore));
-          updateHeaderStats();
-          resBox.style.borderColor = 'var(--primary)';
-          resBox.style.background = 'var(--primary-light)';
-          resBox.innerHTML = `<div style="font-weight:800; color:var(--primary); font-size:1.05rem;">🎉 ถูกต้องสมบูรณ์แบบ! (+15 คะแนน)</div>
-            <p style="margin:6px 0 2px;"><b>ประโยคเต็ม:</b> ${currentDictItem.en}</p>
-            <p style="margin:0; color:var(--text-muted);"><b>คำแปล:</b> ${currentDictItem.th}</p>`;
+          saveStorage("ed_global_score_v2", globalScore);
+          document.getElementById("globalScoreDisplay").textContent = globalScore;
+          box.innerHTML = `<div style="color:var(--primary); font-weight:800; font-size:1.05rem;">✅ ถูกต้องเป๊ะ 100%! (+15 คะแนน)</div>
+            <p style="margin:6px 0 0;"><strong>ประโยคเต็ม:</strong> ${currentDictObj.en}<br><strong>คำแปล:</strong> ${currentDictObj.th}</p>`;
         } else {
-          resBox.style.borderColor = 'var(--danger)';
-          resBox.style.background = 'var(--danger-bg)';
-          resBox.innerHTML = `<div style="font-weight:800; color:var(--danger); font-size:1.05rem;">🔍 ยังมีจุดที่ต่างกันเล็กน้อย ลองเทียบดูนะ:</div>
-            <p style="margin:6px 0 2px;"><b>ที่คุณพิมพ์:</b> ${rawUser}</p>
-            <p style="margin:4px 0 2px;"><b>ประโยคที่ถูกต้อง:</b> ${currentDictItem.en}</p>
-            <p style="margin:0; color:var(--text-muted);"><b>คำแปล:</b> ${currentDictItem.th}</p>`;
+          box.innerHTML = `<div style="color:var(--danger); font-weight:800;">⚠️ ยังมีจุดที่ต่างจากต้นฉบับ</div>
+            <p style="margin:6px 0;"><strong>ที่คุณพิมพ์:</strong> ${user}</p>
+            <p style="margin:6px 0;"><strong>เฉลยที่ถูกต้อง:</strong> ${currentDictObj.en}</p>
+            <p style="margin:6px 0 0; color:var(--text-muted);"><strong>คำแปล:</strong> ${currentDictObj.th}</p>`;
         }
-        resBox.classList.add('show');
       }
 
-      // 10. Grammar & Sentence Builder Logic (Prompt Mode + Free Writing Mode + Gemini API)
-      function getFilteredGrammarList() {
-        const lvl = document.getElementById('gramLevelSelect').value;
-        return lvl === 'all' ? GRAMMAR_DB : GRAMMAR_DB.filter(x => x.level === lvl);
+      // Grammar & AI Tutor Logic (with strict gibberish check + gemini-3.5-flash-lite)
+      function loadGrammarPrompt() {
+        const item = GRAMMAR_DB[currentGramIdx % GRAMMAR_DB.length];
+        document.getElementById("gramFocusPill").textContent = `โฟกัส: ${item.tense}`;
+        document.getElementById("gramIndexPill").textContent = `โจทย์ข้อ ${(currentGramIdx % GRAMMAR_DB.length) + 1} / ${GRAMMAR_DB.length}`;
+        document.getElementById("gramThaiPrompt").textContent = `"${item.th}"`;
+        document.getElementById("gramHintText").textContent = `คำแนะนำ / คำศัพท์เป้าหมาย: ${item.hint}`;
+        document.getElementById("gramUserInput").value = "";
+        document.getElementById("gramResultBox").classList.remove("show");
       }
 
-      function pickNewGrammarPrompt() {
-        const list = getFilteredGrammarList();
-        if (list.length === 0) return;
-        currentGramFilteredIndex = Math.floor(Math.random() * list.length);
-        currentGramItem = list[currentGramFilteredIndex];
+      function evaluateOfflineGrammar(sentence, promptObj) {
+        const trimmed = sentence.trim();
+        const words = trimmed.split(/\s+/).filter(Boolean);
+        const hasVowels = /[aeiouy]/i.test(trimmed);
+        const weirdClusters = /[bcdfghjklmnpqrstvwxz]{5,}/i.test(trimmed);
 
-        document.getElementById('gramLevelPill').textContent = getLevelBadgeText(currentGramItem.level);
-        document.getElementById('gramFocusPill').textContent = `โฟกัส: ${currentGramItem.tense}`;
-        document.getElementById('gramIndexPill').textContent = `คลังระดับนี้ ${list.length} ข้อ`;
-        document.getElementById('gramThaiPrompt').textContent = `"${currentGramItem.th}"`;
-        document.getElementById('gramHintText').textContent = `คำแนะนำ / คำศัพท์เป้าหมาย: ${currentGramItem.hint}`;
-        document.getElementById('gramUserInput').value = '';
-        document.getElementById('gramResultBox').classList.remove('show');
-      }
-
-      function runOfflineGrammarAnalysis(userSentence, isFreeMode) {
-        const trimmed = userSentence.trim();
-        const notes = [];
-        if (!/^[A-Z]/.test(trimmed)) {
-          notes.push('• ตัวอักษรตัวแรกของประโยคควรขึ้นต้นด้วยตัวพิมพ์ใหญ่ (Capital letter)');
-        }
-        if (!/[.!?]$/.test(trimmed)) {
-          notes.push('• อย่าลืมใส่เครื่องหมายจบประโยค เช่น จุด (.) หรือเครื่องหมายคำถาม (?) ท้ายประโยค');
-        }
-        if (/i/.test(trimmed)) {
-          notes.push('• สรรพนาม "I" (ฉัน) ต้องเขียนด้วยตัวพิมพ์ใหญ่เสมอแม้จะอยู่กลางประโยค');
-        }
-        if (/(he|she|it)\s+(go|eat|drink|study|like|have|do|want|need|work|play)/i.test(trimmed)) {
-          notes.push('• ระวัง Subject-Verb Agreement: ประธานเอกพจน์บุรุษที่ 3 (He/She/It) ใน Present Simple กริยาต้องเติม -s/-es (หรือเปลี่ยน have -> has, do -> does)');
-        }
-        if (/(yesterday|last night|last week|ago)/i.test(trimmed) && /(go|eat|drink|study|watch|is|are)/i.test(trimmed)) {
-          notes.push('• ประโยคมีคำบอกเวลาในอดีต (yesterday / last ... / ago) อย่าลืมผันกริยาเป็นรูปอดีต (Past Simple - V.2)');
-        }
-        if (trimmed.split(/\s+/).length < 2) {
-          notes.push('• ประโยคภาษาอังกฤษที่สมบูรณ์ควรประกอบด้วยประธาน (Subject) และกริยา (Verb) อย่างน้อย 2 คำขึ้นไป');
+        if (words.length < 2 || !hasVowels || weirdClusters) {
+          return {
+            score: 5,
+            isNonsense: true,
+            feedback: "ตรวจพบการพิมพ์ข้อความที่ไม่เป็นประโยคภาษาอังกฤษที่มีความหมาย (เช่น พิมพ์ตัวอักษรสุ่มหรือไม่มีสระ) กรุณาลองแต่งประโยคที่มีประธานและกริยาให้ครบถ้วนครับ",
+            suggested: promptObj.sample
+          };
         }
 
-        let html = '';
-        if (notes.length === 0) {
-          html += `<div style="font-weight:800; color:var(--primary); font-size:1.05rem;">✅ โครงสร้างพื้นฐานดูเรียบร้อยดีมาก! (ตรวจด้วยระบบพื้นฐานในเครื่อง)</div>`;
-        } else {
-          html += `<div style="font-weight:800; color:var(--warning); font-size:1.05rem;">💡 ข้อแนะนำเบื้องต้น (ตรวจในเครื่อง):</div>
-                   <div style="margin:8px 0; font-size:0.92rem;">${notes.join('<br>')}</div>`;
-        }
+        const targetWords = promptObj.sample.toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/);
+        const userLower = trimmed.toLowerCase();
+        let matched = 0;
+        targetWords.forEach(tw => {
+          if (tw.length > 2 && userLower.includes(tw)) matched++;
+        });
+        const ratio = matched / Math.max(1, targetWords.filter(w => w.length > 2).length);
+        const endsWithPunct = /[.!?]$/.test(trimmed);
+        const startsCap = /^[A-Z]/.test(trimmed);
 
-        if (!isFreeMode) {
-          html += `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-            <b>ประโยคตัวอย่างมาตรฐาน:</b> <span style="color:var(--primary); font-weight:700;">${currentGramItem.sample}</span>
-          </div>`;
-        }
-        html += `<div style="margin-top:8px; font-size:0.83rem; color:var(--text-muted);">
-          * หากต้องการให้ครู AI วิเคราะห์ความหมายเชิงลึก แก้คำศัพท์ให้สละสลวยแบบเจ้าของภาษา และอธิบายจุดผิดละเอียด สามารถใส่ Gemini API Key ด้านบนได้เลย
-        </div>`;
-        return html;
+        let score = Math.round(45 + ratio * 45 + (endsWithPunct ? 5 : 0) + (startsCap ? 5 : 0));
+        score = Math.min(98, Math.max(30, score));
+
+        let tips = [];
+        if (!startsCap) tips.push("ควรขึ้นต้นประโยคด้วยตัวพิมพ์ใหญ่");
+        if (!endsWithPunct) tips.push("ควรจบประโยคด้วยเครื่องหมายจุด (.)");
+        if (ratio < 0.5) tips.push("ลองใช้คำศัพท์เป้าหมายจากคำแนะนำให้ครบถ้วนมากขึ้น");
+
+        return {
+          score,
+          isNonsense: false,
+          feedback: tips.length ? tips.join(" • ") : "โครงสร้างประโยคสื่อความหมายได้ดีมากครับ!",
+          suggested: promptObj.sample
+        };
       }
 
       async function checkGrammarWithAI() {
-        const userSentence = document.getElementById('gramUserInput').value.trim();
-        if (!userSentence) {
-          showToast('กรุณาเขียนประโยคภาษาอังกฤษก่อนกดตรวจ');
+        const userText = document.getElementById("gramUserInput").value.trim();
+        if (!userText) {
+          showToast("กรุณาพิมพ์ประโยคภาษาอังกฤษก่อนกดตรวจ");
           return;
         }
-        const resBox = document.getElementById('gramResultBox');
-        resBox.classList.add('show');
-        resBox.style.borderColor = 'var(--border)';
-        resBox.style.background = 'var(--surface-soft)';
+        const promptObj = GRAMMAR_DB[currentGramIdx % GRAMMAR_DB.length];
+        const resBox = document.getElementById("gramResultBox");
+        resBox.classList.add("show");
 
-        const isFreeMode = (gramSubMode === 'free');
-        const freeIntent = document.getElementById('gramFreeThaiIntent').value.trim();
-
-        if (!geminiApiKey) {
-          resBox.innerHTML = runOfflineGrammarAnalysis(userSentence, isFreeMode);
+        const offline = evaluateOfflineGrammar(userText, promptObj);
+        if (offline.isNonsense || !savedApiKey) {
+          resBox.innerHTML = `
+            <div style="font-weight:800; color:${offline.isNonsense ? 'var(--danger)' : 'var(--primary)'};">
+              ⚙️ ตรวจโดยระบบอัจฉริยะออฟไลน์ — คะแนนความถูกต้อง: ${offline.score} / 100
+            </div>
+            <p style="margin:8px 0;"><strong>คำแนะนำ:</strong> ${offline.feedback}</p>
+            <p style="margin:6px 0 0; color:var(--primary);"><strong>✅ ประโยคที่ถูกต้องแนะนำ:</strong> ${offline.suggested}</p>
+          `;
           return;
         }
 
-        resBox.innerHTML = '⏳ กำลังส่งประโยคให้ครู AI (gemini-3.5-flash-lite) ตรวจอย่างละเอียด...';
-
-        let promptText = '';
-        if (isFreeMode) {
-          promptText = `คุณคือครูสอนภาษาอังกฤษชาวไทยที่ใจดีและอธิบายเข้าใจง่าย นักเรียนฝึกแต่งประโยคภาษาอังกฤษอิสระด้วยตัวเอง
-${freeIntent ? `ความหมายภาษาไทยที่นักเรียนตั้งใจจะสื่อ: "${freeIntent}"` : 'นักเรียนไม่ได้ระบุคำแปลภาษาไทยไว้ ให้แปลความหมายจากประโยคที่นักเรียนเขียน'}
-ประโยคภาษาอังกฤษที่นักเรียนเขียน: "${userSentence}"
-
-กรุณาตอบเป็นภาษาไทยแบบกระชับ อ่านง่าย แบ่งเป็น 4 หัวข้อสั้นๆ:
-1. การประเมินความถูกต้อง: (ถูกต้องสมบูรณ์ / เกือบถูกแล้ว / ต้องปรับแก้) พร้อมแปลความหมายของประโยคที่นักเรียนเขียนเป็นภาษาไทย
-2. จุดที่ควรแก้ไข (Grammar / Spelling / Word Choice): อธิบายเหตุผลสั้นๆ เข้าใจง่าย (ถ้าถูกหมดแล้วให้ชมเชย)
-3. ประโยคที่แก้ไขให้ถูกต้องสมบูรณ์: (เขียนประโยคที่ถูกต้อง)
-4. ประโยคทางเลือกที่ดูเป็นธรรมชาติแบบเจ้าของภาษา (Native Alternative): 1 ประโยค`;
-        } else {
-          promptText = `คุณคือครูสอนภาษาอังกฤษชาวไทยที่ใจดีและอธิบายเข้าใจง่าย
-โจทย์ภาษาไทย: "${currentGramItem.th}"
-โครงสร้างเป้าหมาย: ${currentGramItem.tense}
-ประโยคตัวอย่างอ้างอิง: "${currentGramItem.sample}"
-ประโยคที่นักเรียนแต่ง: "${userSentence}"
-
-กรุณาตรวจประโยคของนักเรียนและตอบเป็นภาษาไทยแบบกระชับ อ่านง่าย แบ่งเป็น 3 หัวข้อ:
-1. ผลการตรวจ: (ถูกต้อง / ใกล้เคียง / ควรปรับปรุง)
-2. คำอธิบายไวยากรณ์และการเลือกใช้คำ: (อธิบายจุดผิดหรือจุดที่ดีอย่างเป็นกันเอง)
-3. ประโยคที่ถูกต้องและเป็นธรรมชาติที่สุด: (แนะนำ 1-2 ประโยค)`;
-        }
+        resBox.innerHTML = `<div>⏳ กำลังส่งประโยคให้ครู AI (gemini-3.5-flash-lite) ตรวจ...</div>`;
 
         try {
-          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }]
-            })
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(savedApiKey)}`;
+          const payload = {
+            contents: [{
+              parts: [{
+                text: `คุณคือครูสอนภาษาอังกฤษใจดี อธิบายเป็นภาษาไทยกระชับเข้าใจง่าย
+โจทย์ภาษาไทย: "${promptObj.th}" (โฟกัส: ${promptObj.tense})
+ประโยคที่นักเรียนแต่ง: "${userText}"
+ช่วยประเมินคะแนนเต็ม 100 อธิบายจุดที่ถูก/ผิด และแนะนำประโยคที่เป็นธรรมชาติ`
+              }]
+            }]
+          };
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
           });
           const data = await response.json();
-          if (data.error) {
-            throw new Error(data.error.message || 'API Error');
+          if (!response.ok) {
+            throw new Error(data.error?.message || "API Error");
           }
-          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'ไม่ได้รับคำตอบจาก AI';
-          const formattedReply = reply
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-            .replace(/
-/g, '<br>');
-
-          globalScore += 15;
-          localStorage.setItem(STORAGE_KEYS.SCORE, String(globalScore));
-          updateHeaderStats();
-
-          resBox.style.borderColor = 'var(--primary)';
-          resBox.style.background = 'var(--primary-light)';
-          resBox.innerHTML = `<div style="font-weight:800; color:var(--primary); margin-bottom:8px;">🤖 ผลการตรวจจากครู AI (+15 คะแนน)</div>
-            <div style="font-size:0.94rem; line-height:1.6;">${formattedReply}</div>`;
-        } catch (err) {
-          resBox.innerHTML = `<div style="color:var(--danger); font-weight:700; margin-bottom:8px;">⚠️ เชื่อมต่อ Gemini API ไม่สำเร็จ (${err.message}) — แสดงผลตรวจเบื้องต้นแทน:</div>` +
-            runOfflineGrammarAnalysis(userSentence, isFreeMode);
-        }
-      }
-
-      // 11. 12 Tenses & Interactive Quiz Logic
-      function renderTenses() {
-        const grid = document.getElementById('tensesGrid');
-        grid.innerHTML = '';
-        TENSES_DB.forEach(t => {
-          const card = document.createElement('div');
-          card.className = 'tense-card';
-          card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-              <strong style="color:var(--primary); font-size:1rem;">${t.title}</strong>
-              <button type="button" class="pill pill-btn" style="padding:3px 10px; font-size:0.78rem;">🔊 ฟัง</button>
-            </div>
-            <div style="font-family:monospace; background:#fff; border:1px solid var(--border); padding:5px 9px; border-radius:8px; font-weight:700; font-size:0.86rem; margin-bottom:6px;">${t.formula}</div>
-            <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:6px;">${t.desc}</div>
-            <div style="font-size:0.88rem; font-weight:600;">Ex: "${t.example}"</div>
+          const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถอ่านคำตอบจาก AI ได้";
+          resBox.innerHTML = `
+            <div style="font-weight:800; color:var(--primary); margin-bottom:8px;">🤖 คำแนะนำจากครู AI (gemini-3.5-flash-lite):</div>
+            <div style="white-space:pre-line; font-size:0.93rem;">${aiText}</div>
           `;
-          card.querySelector('button').onclick = () => speakText(t.example);
-          grid.appendChild(card);
-        });
-      }
-
-      function renderTenseQuizQuestion() {
-        tqAnswered = false;
-        const item = TENSE_QUIZ_DB[tqIndex];
-        document.getElementById('tqProgressPill').textContent = `ข้อที่ ${tqIndex + 1} / ${TENSE_QUIZ_DB.length}`;
-        document.getElementById('tqCategoryPill').textContent = `Tense: ${item.cat}`;
-        document.getElementById('tqCorrectCount').textContent = tqCorrect;
-        document.getElementById('tqWrongCount').textContent = tqWrong;
-        document.getElementById('tqQuestionText').textContent = item.q;
-        document.getElementById('tqThaiMeaning').textContent = `คำแปล: ${item.th}`;
-
-        const fb = document.getElementById('tqFeedbackBox');
-        fb.classList.remove('show');
-        document.getElementById('btnTqNext').classList.add('hidden');
-
-        const optBox = document.getElementById('tqOptionsBox');
-        optBox.innerHTML = '';
-        const letters = ['A', 'B', 'C', 'D'];
-
-        item.options.forEach((optText, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'quiz-opt-btn';
-          btn.textContent = `${letters[idx]}. ${optText}`;
-          btn.onclick = () => handleTenseQuizAnswer(idx, btn);
-          optBox.appendChild(btn);
-        });
-      }
-
-      function handleTenseQuizAnswer(selectedIdx, clickedBtn) {
-        if (tqAnswered) return;
-        tqAnswered = true;
-        const item = TENSE_QUIZ_DB[tqIndex];
-        const allBtns = document.querySelectorAll('#tqOptionsBox .quiz-opt-btn');
-        const fb = document.getElementById('tqFeedbackBox');
-
-        allBtns[item.ans].classList.add('opt-correct');
-        if (selectedIdx === item.ans) {
-          tqCorrect++;
-          globalScore += 10;
-          localStorage.setItem(STORAGE_KEYS.SCORE, String(globalScore));
-          updateHeaderStats();
-          fb.style.borderColor = 'var(--primary)';
-          fb.style.background = 'var(--primary-light)';
-          fb.innerHTML = `<div style="font-weight:800; color:var(--primary); margin-bottom:4px;">✅ ถูกต้อง! (+10 คะแนน)</div>
-            <div style="font-size:0.9rem;"><b>คำอธิบาย:</b> ${item.exp}</div>`;
-        } else {
-          tqWrong++;
-          clickedBtn.classList.add('opt-wrong');
-          fb.style.borderColor = 'var(--danger)';
-          fb.style.background = 'var(--danger-bg)';
-          fb.innerHTML = `<div style="font-weight:800; color:var(--danger); margin-bottom:4px;">❌ ยังไม่ถูก — คำตอบที่ถูกคือ "${item.options[item.ans]}"</div>
-            <div style="font-size:0.9rem;"><b>คำอธิบาย:</b> ${item.exp}</div>`;
+        } catch (err) {
+          resBox.innerHTML = `
+            <div style="color:var(--danger); font-weight:700; margin-bottom:6px;">⚠️ เชื่อมต่อ Gemini API ไม่สำเร็จ (${err.message}) — สลับใช้ตัวตรวจออฟไลน์แทน</div>
+            <div style="font-weight:800;">คะแนน: ${offline.score} / 100</div>
+            <p style="margin:6px 0;">${offline.feedback}</p>
+            <p style="margin:0; color:var(--primary);"><strong>✅ ประโยคแนะนำ:</strong> ${offline.suggested}</p>
+          `;
         }
-
-        document.getElementById('tqCorrectCount').textContent = tqCorrect;
-        document.getElementById('tqWrongCount').textContent = tqWrong;
-        fb.classList.add('show');
-
-        const nextBtn = document.getElementById('btnTqNext');
-        nextBtn.textContent = (tqIndex + 1 < TENSE_QUIZ_DB.length) ? 'ข้อถัดไป ➡' : '🔄 ทำแบบทดสอบใหม่อีกครั้ง';
-        nextBtn.classList.remove('hidden');
       }
 
-      // 12. Custom Words Logic
-      function renderCustomWords() {
-        document.getElementById('customCountPill').textContent = `คำศัพท์ที่เพิ่มเอง: ${customWords.length} คำ`;
-        const listEl = document.getElementById('customWordList');
-        listEl.innerHTML = '';
+      // Render 12 Tenses
+      function renderTenses() {
+        document.getElementById("tensesGrid").innerHTML = TENSES_DB.map(t => `
+          <div class="tense-card">
+            <div style="font-weight:800; color:var(--primary); font-size:1rem;">${t.title}</div>
+            <div style="font-family:monospace; background:#fff; padding:4px 8px; border-radius:6px; border:1px solid var(--border); display:inline-block; margin:6px 0; font-weight:700;">${t.formula}</div>
+            <div style="font-size:0.88rem; color:var(--text-main); margin-bottom:6px;">${t.desc}</div>
+            <div style="font-size:0.84rem; color:var(--text-muted);">ตัวอย่าง: <em>"${t.example}"</em></div>
+          </div>
+        `).join("");
+      }
+
+      // Custom Vocab Management
+      function renderCustomVocab() {
+        document.getElementById("customCountPill").textContent = `คำศัพท์ที่เพิ่มเอง: ${customWords.length} คำ`;
+        const list = document.getElementById("customWordList");
         if (customWords.length === 0) {
-          listEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.9rem;">ยังไม่มีคำศัพท์ที่เพิ่มเอง ลองเพิ่มคำศัพท์ใหม่ด้านบนได้เลย!</div>';
+          list.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">ยังไม่มีคำศัพท์ที่เพิ่มเอง สามารถพิมพ์เพิ่มด้านบนได้เลยครับ</div>`;
           return;
         }
-        customWords.forEach((w, idx) => {
-          const row = document.createElement('div');
-          row.className = 'tense-card';
-          row.style.display = 'flex';
-          row.style.justifyContent = 'space-between';
-          row.style.alignItems = 'center';
-          row.style.gap = '10px';
-          row.innerHTML = `
+        list.innerHTML = customWords.map((w, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--surface-soft); border:1px solid var(--border); border-radius:10px;">
             <div>
-              <strong>${w.word}</strong> <span style="color:var(--primary); font-weight:700;">— ${w.meaning}</span>
-              <span class="pill" style="padding:2px 8px; font-size:0.75rem; margin-left:6px;">${w.pos}</span>
-              <div style="font-size:0.82rem; color:var(--text-muted);">${w.example || ''}</div>
+              <strong>${w.word}</strong> (${w.pos}) — ${w.meaning}
+              ${w.example ? `<div style="font-size:0.82rem; color:var(--text-muted);">${w.example}</div>` : ""}
             </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="pill pill-btn btn-say">🔊</button>
-              <button type="button" class="pill pill-btn pill-danger btn-del">ลบ</button>
-            </div>
-          `;
-          row.querySelector('.btn-say').onclick = () => speakText(w.word);
-          row.querySelector('.btn-del').onclick = () => {
-            customWords.splice(idx, 1);
-            localStorage.setItem(STORAGE_KEYS.CUSTOM, JSON.stringify(customWords));
-            allWords = [...BUILTIN_WORDS, ...customWords];
-            updateHeaderStats();
-            renderSetupGrids();
-            renderCustomWords();
-            showToast('ลบคำศัพท์เรียบร้อย');
-          };
-          listEl.appendChild(row);
-        });
+            <button type="button" class="pill pill-btn pill-danger" data-del-custom="${idx}">ลบ</button>
+          </div>
+        `).join("");
       }
 
-      // 13. Navigation & Event Listeners
-      document.querySelectorAll('.mode-tab').forEach(tab => {
-        tab.onclick = () => {
-          document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          const target = tab.getAttribute('data-tab');
-          ['typing', 'dictation', 'grammar', 'tenses', 'custom'].forEach(id => {
-            const el = document.getElementById('tab-' + id);
-            if (id === target) el.classList.remove('hidden');
-            else el.classList.add('hidden');
+      // Event Listeners (Event Delegation for 100% Tablet Reliability)
+      document.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest(".mode-tab");
+        if (tabBtn) {
+          const targetTab = tabBtn.dataset.tab;
+          document.querySelectorAll(".mode-tab").forEach(b => b.classList.remove("active"));
+          tabBtn.classList.add("active");
+          ["typing", "dictation", "grammar", "tenses", "custom"].forEach(t => {
+            document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== targetTab);
           });
-          if (target !== 'typing') {
-            clearInterval(sessionTimerInterval);
-          }
-        };
+          return;
+        }
+
+        const countCard = e.target.closest("[data-count]");
+        if (countCard) {
+          selectedCount = Number(countCard.dataset.count);
+          renderSetupUI();
+          return;
+        }
+
+        const levelCard = e.target.closest("[data-level]");
+        if (levelCard) {
+          selectedLevel = levelCard.dataset.level;
+          renderSetupUI();
+          return;
+        }
+
+        const catCard = e.target.closest("[data-cat]");
+        if (catCard) {
+          selectedCategory = catCard.dataset.cat;
+          renderSetupUI();
+          return;
+        }
+
+        const azBtn = e.target.closest("[data-az]");
+        if (azBtn) {
+          selectedAZLetter = azBtn.dataset.az;
+          renderSetupUI();
+          return;
+        }
+
+        const delCustomBtn = e.target.closest("[data-del-custom]");
+        if (delCustomBtn) {
+          const idx = Number(delCustomBtn.dataset.delCustom);
+          customWords.splice(idx, 1);
+          saveStorage("ed_custom_words_v2", customWords);
+          renderCustomVocab();
+          renderSetupUI();
+          showToast("ลบคำศัพท์เรียบร้อย");
+          return;
+        }
       });
 
-      // Grammar Sub-tabs
-      document.querySelectorAll('[data-gram-mode]').forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll('[data-gram-mode]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          gramSubMode = btn.getAttribute('data-gram-mode');
-          document.getElementById('gramResultBox').classList.remove('show');
-          if (gramSubMode === 'prompt') {
-            document.getElementById('gramPromptModeBox').classList.remove('hidden');
-            document.getElementById('gramFreeModeBox').classList.add('hidden');
-          } else {
-            document.getElementById('gramPromptModeBox').classList.add('hidden');
-            document.getElementById('gramFreeModeBox').classList.remove('hidden');
-          }
-        };
+      document.getElementById("btnTestAudio").addEventListener("click", () => {
+        speakText("Hello! Ready to practice English.");
+        showToast("กำลังทดสอบเสียงพูด...");
       });
 
-      // Tenses Sub-tabs
-      document.querySelectorAll('[data-tense-mode]').forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll('[data-tense-mode]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const mode = btn.getAttribute('data-tense-mode');
-          if (mode === 'study') {
-            document.getElementById('tenseStudyBox').classList.remove('hidden');
-            document.getElementById('tenseQuizBox').classList.add('hidden');
-          } else {
-            document.getElementById('tenseStudyBox').classList.add('hidden');
-            document.getElementById('tenseQuizBox').classList.remove('hidden');
-          }
-        };
+      document.getElementById("btnAudioMode").addEventListener("click", (e) => {
+        audioMode = audioMode === "tts" ? "online" : "tts";
+        e.currentTarget.textContent = audioMode === "tts" ? "โหมดเสียง: ในเครื่อง (TTS)" : "โหมดเสียง: ออนไลน์ (สำเนียงจริง)";
+        showToast("สลับโหมดเสียงเรียบร้อย");
       });
 
-      document.getElementById('btnTestAudio').onclick = () => {
-        speakText('Welcome to English Dueng Dao! Let us practice English together.');
-        showToast('กำลังเล่นเสียงทดสอบภาษาอังกฤษ...');
-      };
+      document.getElementById("btnStartTyping").addEventListener("click", startTypingGame);
+      document.getElementById("btnEndGame").addEventListener("click", () => endTypingGame(false));
+      document.getElementById("btnSpeakWord").addEventListener("click", () => currentWordObj && speakText(currentWordObj.word));
+      document.getElementById("btnSubmitWord").addEventListener("click", checkTypedWord);
+      document.getElementById("btnHintWord").addEventListener("click", revealHint);
+      document.getElementById("btnSkipWord").addEventListener("click", skipCurrentWord);
 
-      document.getElementById('btnAudioMode').onclick = (e) => {
-        audioMode = (audioMode === 'tts') ? 'online' : 'tts';
-        e.currentTarget.textContent = audioMode === 'tts' ? 'โหมดเสียง: ในเครื่อง (TTS)' : 'โหมดเสียง: มาตรฐาน (en-US)';
-        showToast('สลับโหมดเสียงเรียบร้อย');
-      };
-
-      document.getElementById('btnStartTyping').onclick = startTypingGame;
-      document.getElementById('btnEndGame').onclick = endTypingGame;
-      document.getElementById('btnSpeakWord').onclick = () => speakText(gameQueue[currentIndex]?.word);
-      document.getElementById('btnSubmitWord').onclick = checkTypedWord;
-      document.getElementById('btnHintWord').onclick = revealHint;
-      document.getElementById('btnSkipWord').onclick = skipWord;
-
-      document.getElementById('typingInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
+      document.getElementById("typingInput").addEventListener("input", updateDashedSlots);
+      document.getElementById("typingInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
           e.preventDefault();
           checkTypedWord();
         }
       });
 
-      // Dictation Events
-      document.getElementById('dictLevelFilter').onchange = pickNewDictation;
-      document.getElementById('btnDictNormal').onclick = () => speakText(currentDictItem.en, 0.95);
-      document.getElementById('btnDictSlow').onclick = () => speakText(currentDictItem.en, 0.68);
-      document.getElementById('btnDictNext').onclick = pickNewDictation;
-      document.getElementById('btnDictCheck').onclick = checkDictation;
-      document.getElementById('btnDictReveal').onclick = () => {
-        const resBox = document.getElementById('dictResultBox');
-        resBox.style.borderColor = 'var(--warning)';
-        resBox.style.background = 'var(--warning-bg)';
-        resBox.innerHTML = `<b>👁 เฉลย:</b> ${currentDictItem.en}<br><span style="color:var(--text-muted);"><b>คำแปล:</b> ${currentDictItem.th}</span>`;
-        resBox.classList.add('show');
-        speakText(currentDictItem.en, 0.95);
-      };
+      // Dictation Controls
+      document.getElementById("btnDictNormal").addEventListener("click", () => speakText(currentDictObj.en, 0.95));
+      document.getElementById("btnDictSlow").addEventListener("click", () => speakText(currentDictObj.en, 0.68));
+      document.getElementById("btnDictNext").addEventListener("click", pickDictationSentence);
+      document.getElementById("dictLevelFilter").addEventListener("change", pickDictationSentence);
+      document.getElementById("btnDictCheck").addEventListener("click", checkDictation);
+      document.getElementById("btnDictReveal").addEventListener("click", () => {
+        const box = document.getElementById("dictResultBox");
+        box.classList.add("show");
+        box.innerHTML = `<strong>👁 เฉลย:</strong> ${currentDictObj.en}<br><span style="color:var(--text-muted);">${currentDictObj.th}</span>`;
+      });
 
-      // Grammar Events
-      document.getElementById('geminiApiKeyInput').value = geminiApiKey;
-      document.getElementById('btnSaveApiKey').onclick = () => {
-        geminiApiKey = document.getElementById('geminiApiKeyInput').value.trim();
-        localStorage.setItem(STORAGE_KEYS.API_KEY, geminiApiKey);
-        showToast(geminiApiKey ? 'บันทึก Gemini API Key เรียบร้อยแล้ว' : 'ล้าง API Key แล้ว (ใช้โหมดตรวจในเครื่อง)');
-      };
+      // Grammar Controls
+      document.getElementById("btnSaveApiKey").addEventListener("click", () => {
+        savedApiKey = document.getElementById("geminiApiKeyInput").value.trim();
+        saveStorage("ed_gemini_api_key_v2", savedApiKey);
+        showToast(savedApiKey ? "บันทึก Gemini API Key เรียบร้อย!" : "ล้าง API Key แล้ว");
+      });
+      document.getElementById("btnGramNext").addEventListener("click", () => {
+        currentGramIdx++;
+        loadGrammarPrompt();
+      });
+      document.getElementById("btnGramCheck").addEventListener("click", checkGrammarWithAI);
+      document.getElementById("btnGramClear").addEventListener("click", () => {
+        document.getElementById("gramUserInput").value = "";
+        document.getElementById("gramResultBox").classList.remove("show");
+      });
 
-      document.getElementById('gramLevelSelect').onchange = pickNewGrammarPrompt;
-      document.getElementById('btnGramNext').onclick = pickNewGrammarPrompt;
-      document.getElementById('btnGramSampleSpeak').onclick = () => speakText(currentGramItem.sample);
-      document.getElementById('btnGramCheck').onclick = checkGrammarWithAI;
-      document.getElementById('btnGramSpeakUser').onclick = () => {
-        const txt = document.getElementById('gramUserInput').value.trim();
-        if (!txt) return showToast('พิมพ์ประโยคก่อนฟังเสียงนะ');
-        speakText(txt);
-      };
-      document.getElementById('btnGramClear').onclick = () => {
-        document.getElementById('gramUserInput').value = '';
-        document.getElementById('gramResultBox').classList.remove('show');
-      };
-
-      // Tense Quiz Events
-      document.getElementById('btnTqNext').onclick = () => {
-        if (tqIndex + 1 < TENSE_QUIZ_DB.length) {
-          tqIndex++;
-        } else {
-          tqIndex = 0;
-          tqCorrect = 0;
-          tqWrong = 0;
-        }
-        renderTenseQuizQuestion();
-      };
-
-      document.getElementById('btnTqReset').onclick = () => {
-        tqIndex = 0;
-        tqCorrect = 0;
-        tqWrong = 0;
-        renderTenseQuizQuestion();
-        showToast('เริ่มทำแบบทดสอบ 12 Tenses ใหม่');
-      };
-
-      // Custom Vocab Events
-      document.getElementById('btnAddCustomWord').onclick = () => {
-        const w = document.getElementById('custWord').value.trim();
-        const m = document.getElementById('custMeaning').value.trim();
-        const pos = document.getElementById('custPos').value;
-        const lvl = document.getElementById('custLevel').value;
-        const ex = document.getElementById('custExample').value.trim();
-
+      // Custom Vocab Controls
+      document.getElementById("btnAddCustomWord").addEventListener("click", () => {
+        const w = document.getElementById("custWord").value.trim();
+        const m = document.getElementById("custMeaning").value.trim();
+        const pos = document.getElementById("custPos").value;
+        const level = document.getElementById("custLevel").value;
+        const example = document.getElementById("custExample").value.trim();
         if (!w || !m) {
-          showToast('กรุณากรอกคำศัพท์ภาษาอังกฤษและความหมายภาษาไทย');
+          showToast("กรุณากรอกคำศัพท์ภาษาอังกฤษและความหมายภาษาไทย");
           return;
         }
-        customWords.unshift({ word: w, meaning: m, pos: pos, level: lvl, category: 'daily', example: ex });
-        localStorage.setItem(STORAGE_KEYS.CUSTOM, JSON.stringify(customWords));
-        allWords = [...BUILTIN_WORDS, ...customWords];
-
-        document.getElementById('custWord').value = '';
-        document.getElementById('custMeaning').value = '';
-        document.getElementById('custExample').value = '';
-
-        updateHeaderStats();
-        renderSetupGrids();
-        renderCustomWords();
+        customWords.unshift({ word: w, meaning: m, pos, level, example, category: "custom" });
+        saveStorage("ed_custom_words_v2", customWords);
+        document.getElementById("custWord").value = "";
+        document.getElementById("custMeaning").value = "";
+        document.getElementById("custExample").value = "";
+        renderCustomVocab();
+        renderSetupUI();
         showToast(`เพิ่มคำว่า "${w}" เข้าคลังเรียบร้อย!`);
-      };
+      });
 
-      // Initial Boot
-      updateHeaderStats();
-      renderSetupGrids();
-      pickNewDictation();
-      pickNewGrammarPrompt();
+      // Initialize App
+      document.getElementById("totalTimeDisplay").textContent = formatTime(totalSecondsPlayed);
+      document.getElementById("globalScoreDisplay").textContent = globalScore;
+      if (savedApiKey) {
+        document.getElementById("geminiApiKeyInput").value = savedApiKey;
+      }
+
+      renderSetupUI();
+      pickDictationSentence();
+      loadGrammarPrompt();
       renderTenses();
-      renderTenseQuizQuestion();
-      renderCustomWords();
+      renderCustomVocab();
     })();
   </script>
 </body>
